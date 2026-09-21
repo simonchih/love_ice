@@ -206,13 +206,108 @@ label go_home:
 
 label classroom:
     scene expression "images/教室_0.png" at fullscreen
-    "...."
-    call end_run_menu
+
+    if 0 == love11:
+        "教室裡，一位老師正在整理講義。"
+        show Anastasia2 at fit_screen
+
+        a11 "你好，我是 Anastasia 老師。來找座位嗎？"
+        iname "老師好，我叫 [iname]。想先熟悉一下教室。"
+        a11 "歡迎。這份課程簡介給你，有問題隨時問我。"
+        iname "謝謝老師，我會仔細看的。"
+        a11 "慢慢來，先找到自己感興趣的部分。"
+
+        $ love11 = 1
+
+    elif 1 == love11:
+        show Anastasia1 at fit_screen
+
+        a11 "[iname]，上次的課程簡介看過了嗎？"
+        iname "看過了，不過有一道例題不太懂。"
+        a11 "我們一起看。先把已知條件圈起來。"
+        iname "啊，原來要從這裡開始！"
+        a11 "沒錯。願意開口問，就是進步的第一步。"
+
+        $ love11 = 2
+
+    elif 2 == love11:
+        $ r_num = renpy.random.randint(1, 3)
+
+        if 1 == r_num:
+            show Anastasia1 at fit_screen
+
+            a11 "今天的練習，你想先試試哪一題？"
+            iname "最後那題，感覺很有挑戰。"
+            a11 "很好，先試著寫，我在這裡。"
+
+        elif 2 == r_num:
+            show Anastasia2 at fit_screen
+
+            iname "老師，我終於自己解出來了！"
+            a11 "做得好。能說說你的解法嗎？"
+            iname "可以，這次換我來講。"
+            a11 "好，我洗耳恭聽。"
+
+        elif 3 == r_num:
+            show Anastasia3 at fit_screen
+
+            a11 "讀累了嗎？先看看窗外，讓眼睛休息一下。"
+            iname "老師也休息一下吧。"
+            a11 "好，等休息完，我們再一起加油。"
+
+    return
 
 label girl_toilet:
-    scene expression "女廁所內_2.png" at fullscreen
-    "...."
-    call end_run_menu
+    scene expression "images/女廁所內_2.png" at fullscreen
+
+    if 0 == love8:
+        "我在門口聽見有人求助，便探頭確認。"
+        show Juliette2 at fit_screen
+
+        j8 "不好意思，可以幫我叫一下工友嗎？水龍頭關不緊。"
+        iname "好，我這就去。"
+        j8 "謝謝！我叫 Juliette。"
+        iname "我叫 [iname]。妳先離積水遠一點吧。"
+        j8 "嗯，你也小心別滑倒。"
+
+        $ love8 = 1
+
+    elif 1 == love8:
+        show Juliette1 at fit_screen
+
+        j8 "[iname]，你來得正好！上次還沒好好謝謝你。"
+        iname "水龍頭修好了嗎？"
+        j8 "修好了。多虧你幫忙找人。"
+        iname "小事而已，我在外面等妳吧。"
+        j8 "好，等一下請你喝果汁！"
+
+        $ love8 = 2
+
+    elif 2 == love8:
+        $ r_num = renpy.random.randint(1, 3)
+
+        if 1 == r_num:
+            show Juliette1 at fit_screen
+
+            j8 "[iname]，今天也一起去買果汁嗎？"
+            iname "好啊，這次換我請。"
+            j8 "那我可要慢慢挑了。"
+
+        elif 2 == r_num:
+            show Juliette2 at fit_screen
+
+            j8 "放心，今天水龍頭很乖。"
+            iname "那我這個臨時跑腿的可以休息了？"
+            j8 "可以呀，陪我聊聊天就好。"
+
+        elif 3 == r_num:
+            show Juliette3 at fit_screen
+
+            j8 "我正準備走，你也要回去了嗎？"
+            iname "嗯，要一起走到校門口嗎？"
+            j8 "好呀，等我一下，馬上就來。"
+
+    return
 
 label end_run_menu:
     
@@ -464,7 +559,53 @@ label school_05:
             call classroom
         
         "在這走走":
-            pass
+            if 0 == love9:
+                "走廊的布告欄前，一名女孩正在貼海報。"
+                show Arabella2 at fit_screen
+
+                iname "需要幫忙扶住嗎？"
+                a9 "太好了！幫我按住左邊就行。"
+                iname "這樣有貼正嗎？"
+                a9 "剛剛好！我是 Arabella，謝謝你。"
+                iname "我叫 [iname]。海報畫得很好看。"
+                a9 "嘿嘿，那是我畫的喔。"
+
+                $ love9 = 1
+
+            elif 1 == love9:
+                show Arabella1 at fit_screen
+
+                a9 "[iname]！上次的海報，已經有人來報名了。"
+                iname "看來妳的畫很受歡迎。"
+                a9 "也有你的功勞。這張小書籤送你。"
+                iname "也是妳畫的？我會好好收藏。"
+                a9 "你喜歡就好，下次再畫別的給你看。"
+
+                $ love9 = 2
+
+            elif 2 == love9:
+                $ r_num = renpy.random.randint(1, 3)
+
+                if 1 == r_num:
+                    show Arabella1 at fit_screen
+
+                    a9 "新海報用藍色還是綠色比較好？"
+                    iname "藍色吧，像今天的天空。"
+                    a9 "好，就聽你的！"
+
+                elif 2 == r_num:
+                    show Arabella2 at fit_screen
+
+                    a9 "我的貼海報搭檔來啦。"
+                    iname "今天也有任務？"
+                    a9 "今天休息，陪我散個步就好。"
+
+                elif 3 == r_num:
+                    show Arabella3 at fit_screen
+
+                    a9 "我想畫走廊的風景，你願意當模特兒嗎？"
+                    iname "可以，不過別把我畫得太呆。"
+                    a9 "放心，我會畫出你最好看的樣子。"
             
     call end_run_menu
     
@@ -475,7 +616,53 @@ label school_06:
             call girl_toilet
             
         "待在這兒":
-            pass
+            if 0 == love10:
+                "窗邊，一名女孩正在整理散落的筆記。"
+                show Rosalie2 at fit_screen
+
+                iname "這張也是妳的嗎？"
+                r10 "對！謝謝你，剛剛被風吹散了。"
+                iname "我幫妳壓住這邊吧。"
+                r10 "太好了。我叫 Rosalie，你呢？"
+                iname "我叫 [iname]。很高興認識妳。"
+
+                $ love10 = 1
+
+            elif 1 == love10:
+                show Rosalie1 at fit_screen
+
+                r10 "[iname]，今天我有帶資料夾喔。"
+                iname "這下不怕風吹了。"
+                r10 "不過，還是希望你能留下來陪我一下。"
+                iname "好啊，剛好我也想休息。"
+                r10 "那就一起坐這裡吧。"
+
+                $ love10 = 2
+
+            elif 2 == love10:
+                $ r_num = renpy.random.randint(1, 3)
+
+                if 1 == r_num:
+                    show Rosalie1 at fit_screen
+
+                    r10 "今天也幫你留了位子。"
+                    iname "妳怎麼知道我會來？"
+                    r10 "不知道呀，只是有點期待。"
+
+                elif 2 == r_num:
+                    show Rosalie2 at fit_screen
+
+                    r10 "筆記終於整理完了！"
+                    iname "辛苦了，要去買點喝的嗎？"
+                    r10 "好，跟你一起去。"
+
+                elif 3 == r_num:
+                    show Rosalie3 at fit_screen
+
+                    iname "今天心情不錯？"
+                    r10 "嗯，事情都忙完了，又剛好遇見你。"
+                    iname "那就再聊一會兒吧。"
+                    r10 "好呀，我不趕時間。"
             
     call end_run_menu
     
