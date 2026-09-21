@@ -160,13 +160,67 @@ label room_scene:
     $ iname = renpy.input("請輸入你的名字?") or "費哥"
     
     iname "起來囉，迎接殘酷而又美好的一天。"
+    
+    stop music fadeout 2.0
+    
+    play sound "audio/SE/室內/門5.ogg"
+    
+    pause 1.0
 
 label end_turn:
+    
+    stop music fadeout 2.0
+    
+    play music "audio/BGM/春.ogg"
     
     window hide
     call screen school_map
     
     return
+
+label go_home:
+
+    hide screen school_map
+    scene expression "images/房間男3_2.png" at fullscreen
+
+    play music "audio/BGM/room.ogg"
+
+
+    "Sleep...Zzz...Zzz..."
+    
+    play sound "audio/SE/室內/時鐘1.ogg"
+    
+    pause 3.0
+    
+    iname "起床囉，今天又是一個新的開始。"
+    
+    stop music fadeout 2.0
+    
+    play sound "audio/SE/室內/門5.ogg"
+    
+    pause 1.0
+    
+    call end_turn
+    
+    return
+
+label classroom:
+    scene expression "images/教室_0.png" at fullscreen
+    "...."
+    call end_run_menu
+
+label girl_toilet:
+    scene expression "女廁所內_2.png" at fullscreen
+    "...."
+    call end_run_menu
+
+label end_run_menu:
+    
+    menu:
+        "回家":
+            call go_home
+        "再到處逛逛":
+            call end_turn
 
 label school_03:
     scene expression "images/校舍2_0.png" at fullscreen
@@ -344,7 +398,7 @@ label school_03:
         
         "我們並肩沿著校舍旁的小路向前走去。"
     
-    call end_turn
+    call end_run_menu
     
 label school_04:
     scene expression "images/中型終點站_0.png" at fullscreen
@@ -401,17 +455,29 @@ label school_04:
             iname "有啊，一起去吧。"
             a5 "太好了，這次不用一個人挑書了。"
 
-    call end_turn
+    call end_run_menu
     
 label school_05:
     scene expression "images/走廊_0.png" at fullscreen
-    "...."
-    call end_turn
+    menu:
+        "前往教室":
+            call classroom
+        
+        "在這走走":
+            pass
+            
+    call end_run_menu
     
 label school_06:
     scene expression "images/校舍裡_0.png" at fullscreen
-    "...."
-    call end_turn
+    menu:
+        "前往女廁":
+            call girl_toilet
+            
+        "待在這兒":
+            pass
+            
+    call end_run_menu
     
 label school_07:
     scene expression "images/操場夏_0.png" at fullscreen
@@ -565,7 +631,7 @@ label school_07:
     
         i2 "那就來追我啊！"
 
-    call end_turn
+    call end_run_menu
 
 label school_09:
     scene expression "images/中庭秋_1.png" at fullscreen
@@ -623,7 +689,7 @@ label school_09:
             g7 "偶爾也想只看風景，不急著做什麼。"
             iname "那我們慢慢走。"
 
-    call end_turn
+    call end_run_menu
 
 label school_10:
     scene expression "images/游泳池_0.png" at fullscreen
@@ -680,7 +746,7 @@ label school_10:
             o4 "嗯！有你加油，感覺能再快一點。"
             iname "交給我吧。準備好了就開始！"
 
-    call end_turn
+    call end_run_menu
 
 label school_11:
     scene expression "images/校門外冬_0.png" at fullscreen
@@ -737,7 +803,7 @@ label school_11:
             c6 "不用，今天只想輕鬆聊聊天。"
             iname "那就慢慢走，我聽妳說。"
 
-    call end_turn
+    call end_run_menu
 
 
     return
