@@ -18,73 +18,73 @@ default love10 = 0
 default love11 = 0
 default love12 = 0
 
-define s1 = Character("Sophia")
+define s1 = Character("Sophia", who_color="#FF69B4")
 
 image Sophia1 = "01_Sophia_01.png"
 image Sophia2 = "01_Sophia_02.png"
 image Sophia3 = "01_Sophia_03.png"
 
-define i2 = Character("Isabella")
+define i2 = Character("Isabella", who_color="#FF69B4")
 
 image Isabella1 = "02_Isabella_01.png"
 image Isabella2 = "02_Isabella_02.png"
 image Isabella3 = "02_Isabella_03.png"
 
-define v3 = Character("Victoria")
+define v3 = Character("Victoria", who_color="#FF69B4")
 
 image Victoria1 = "03_Victoria_01.png"
 image Victoria2 = "03_Victoria_02.png"
 image Victoria3 = "03_Victoria_03.png"
 
-define o4 = Character("Olivia")
+define o4 = Character("Olivia", who_color="#FF69B4")
 
 image Olivia1 = "04_Olivia_01.png"
 image Olivia2 = "04_Olivia_02.png"
 image Olivia3 = "04_Olivia_03.png"
 
-define a5 = Character("Amelia")
+define a5 = Character("Amelia", who_color="#FF69B4")
 
 image Amelia1 = "05_Amelia_01.png"
 image Amelia2 = "05_Amelia_02.png"
 image Amelia3 = "05_Amelia_03.png"
 
-define c6 = Character("Charlotte")
+define c6 = Character("Charlotte", who_color="#FF69B4")
 
 image Charlotte1 = "06_Charlotte_01.png"
 image Charlotte2 = "06_Charlotte_02.png"
 image Charlotte3 = "06_Charlotte_03.png"
 
-define g7 = Character("Gabriella")
+define g7 = Character("Gabriella", who_color="#FF69B4")
 
 image Gabriella1 = "07_Gabriella_01.png"
 image Gabriella2 = "07_Gabriella_02.png"
 image Gabriella3 = "07_Gabriella_03.png"
 
-define j8 = Character("Juliette")
+define j8 = Character("Juliette", who_color="#FF69B4")
 
 image Juliette1 = "08_Juliette_01.png"
 image Juliette2 = "08_Juliette_02.png"
 image Juliette3 = "08_Juliette_03.png"
 
-define a9 = Character("Arabella")
+define a9 = Character("Arabella", who_color="#FF69B4")
 
 image Arabella1 = "09_Arabella_01.png"
 image Arabella2 = "09_Arabella_02.png"
 image Arabella3 = "09_Arabella_03.png"
 
-define r10 = Character("Rosalie")
+define r10 = Character("Rosalie", who_color="#FF69B4")
 
 image Rosalie1 = "10_Rosalie_01.png"
 image Rosalie2 = "10_Rosalie_02.png"
 image Rosalie3 = "10_Rosalie_03.png"
 
-define a11 = Character("Anastasia")
+define a11 = Character("Anastasia", who_color="#FF69B4")
 
 image Anastasia1 = "11_Anastasia_01.png"
 image Anastasia2 = "11_Anastasia_02.png"
 image Anastasia3 = "11_Anastasia_03.png"
 
-define s12 = Character("Seraphina")
+define s12 = Character("Seraphina", who_color="#FF69B4")
 
 image Seraphina1 = "12_Seraphina_01.png"
 image Seraphina2 = "12_Seraphina_02.png"
@@ -151,10 +151,12 @@ label room_scene:
     show Sophia3 at fullscreen
     play music "audio/BGM/room.ogg"
 
+    "夢裡，一名陌生的女孩俯身看著我。"
     s1 "起床囉。"
     
     hide Sophia3
 
+    "睜開眼，房裡只有我一個人。那個聲音卻還留在耳邊。"
     "...我...我叫..."
     
     $ iname = renpy.input("請輸入你的名字?") or "費哥"
@@ -185,23 +187,105 @@ label go_home:
 
     play music "audio/BGM/room.ogg"
 
+    menu:
+        "去Sophia那兒看看":
+            call girl_room
+            jump go_home
 
-    "Sleep...Zzz...Zzz..."
+        "睡覺":
+            "Sleep...Zzz...Zzz..."
+            
+            play sound "audio/SE/室內/時鐘1.ogg"
+            
+            pause 3.0
+            
+            iname "起床囉，今天又是一個新的開始。"
+            
+            stop music fadeout 2.0
+            
+            play sound "audio/SE/室內/門5.ogg"
+            
+            pause 1.0
+            
+            call end_turn
     
-    play sound "audio/SE/室內/時鐘1.ogg"
-    
-    pause 3.0
-    
-    iname "起床囉，今天又是一個新的開始。"
-    
-    stop music fadeout 2.0
-    
-    play sound "audio/SE/室內/門5.ogg"
-    
-    pause 1.0
-    
-    call end_turn
-    
+    return
+
+label girl_room:
+    scene expression "images/girl_room.png" at fullscreen
+    play music "audio/BGM/柔和系2.ogg" fadeout 1.0 fadein 1.0
+
+    if 0 == love1:
+        "搬來之後，我一直沒機會向隔壁房的 Sophia 打招呼。今天終於鼓起勇氣敲了門。"
+        iname "不好意思，我是住隔壁的 [iname]。現在方便嗎？"
+        s1 "請進，門沒鎖！"
+        play sound "audio/SE/室內/門5.ogg"
+        show Sophia1 at fit_screen
+
+        s1 "你好，我是 Sophia。桌上有點亂，別介意。"
+        iname "妳的聲音……好像在哪裡聽過。"
+        s1 "我們今天才第一次見面吧？"
+        iname "嗯，大概是我睡迷糊了。需要幫忙整理嗎？"
+        s1 "那幫我把這幾本書放到架子上，好嗎？"
+        "我們一邊整理，一邊聊起搬來這裡的生活。原本的拘謹漸漸消失了。"
+        s1 "謝謝你。下次過來，我泡茶請你喝。"
+        iname "好，那就說定了。"
+
+        $ love1 = 1
+
+    elif 1 == love1:
+        "敲門後，房裡很快傳來回應。"
+        s1 "[iname]？進來吧！"
+        play sound "audio/SE/室內/門5.ogg"
+        show Sophia2 at fit_screen
+
+        s1 "上次答應你的茶，我可沒忘記。"
+        iname "我也帶了餅乾，剛好配茶。"
+        s1 "你怎麼知道我喜歡這種？"
+        iname "不知道，只是挑了我覺得最好吃的。"
+        s1 "那看來我們滿合得來的。"
+        "她把另一只杯子推到我面前，替我留出桌邊的位置。"
+        iname "以後有空，還能來找妳聊天嗎？"
+        s1 "可以呀。記得敲門，還有……餅乾也歡迎。"
+
+        $ love1 = 2
+
+    elif 2 <= love1:
+        "我敲了敲門，得到 Sophia 的回應後才走進房間。"
+        play sound "audio/SE/室內/門5.ogg"
+        $ r_num = renpy.random.randint(1, 3)
+
+        if 1 == r_num:
+            show Sophia1 at fit_screen
+
+            s1 "[iname]，幫我選一本今晚要看的書吧。"
+            iname "這本旅行散文怎麼樣？"
+            s1 "好啊。看到想去的地方，我就夾上書籤。"
+            iname "那下次一起研究路線。"
+            s1 "說好了，你可不能只負責選書喔。"
+
+        elif 2 == r_num:
+            show Sophia2 at fit_screen
+
+            s1 "今天的茶泡得比上次淡一點，你嚐嚐。"
+            iname "剛剛好。妳記得我上次說的話？"
+            s1 "當然，總不能讓客人每次都偷偷加水吧。"
+            iname "原來被妳發現了。"
+            s1 "下次直接告訴我就好，我想知道你喜歡什麼。"
+
+        elif 3 == r_num:
+            show Sophia3 at fit_screen
+
+            s1 "你來得正好，我整理出幾張以前旅行的照片。"
+            iname "這張夕陽很漂亮，是在哪裡拍的？"
+            s1 "海邊。那天等了好久，才等到雲散開。"
+            iname "難怪妳看起來這麼開心。"
+            s1 "下次一起去吧。這樣照片裡就不會只有我了。"
+
+    hide Sophia1
+    hide Sophia2
+    hide Sophia3
+    "向 Sophia 道別後，我回到自己的房間。"
     return
 
 label classroom:
@@ -306,6 +390,172 @@ label girl_toilet:
             j8 "我正準備走，你也要回去了嗎？"
             iname "嗯，要一起走到校門口嗎？"
             j8 "好呀，等我一下，馬上就來。"
+
+    return
+
+label police_office:
+    scene expression "images/police.png" at fullscreen
+    play music "audio/BGM/冷靜系.ogg" fadeout 1.0 fadein 1.0
+
+    if 0 == love12:
+        "我把在公車站撿到的錢包帶進警察局，一名女警從櫃檯後抬起頭。"
+        show Seraphina1 at fit_screen
+
+        s12 "你好，有什麼需要幫忙的嗎？"
+        iname "我撿到這個錢包，想交給你們。"
+        s12 "謝謝你送過來。我是 Seraphina，請問怎麼稱呼你？"
+        iname "我叫 [iname]，是在附近的站牌旁撿到的。"
+        s12 "[iname]……好的，我記下來了。能再告訴我大概的時間嗎？"
+        "我回想剛才的經過，她耐心地逐項確認。"
+        iname "希望失主能早點找回去。"
+        s12 "我們會處理的。對方發現東西沒少，一定會鬆一口氣。"
+        s12 "回去路上小心，也謝謝你的熱心。"
+
+        $ love12 = 1
+
+    elif 1 == love12:
+        show Seraphina2 at fit_screen
+
+        s12 "[iname]，又見面了。是來問錢包的事嗎？"
+        iname "嗯，剛好經過，想知道有沒有找到失主。"
+        s12 "已經領回去了。對方還特別拜託我們向你道謝。"
+        iname "太好了，我一直怕裡面有什麼急用的東西。"
+        s12 "你看起來比失主還緊張呢。"
+        iname "換成我弄丟錢包，大概連午餐都沒著落了。"
+        "她原本認真的神情放鬆下來，輕輕笑了一聲。"
+        s12 "那你可要收好自己的。下次見面，希望也只是這樣輕鬆聊聊。"
+        iname "好，妳也別忙到忘記吃午餐。"
+
+        $ love12 = 2
+
+    elif 2 <= love12:
+        $ r_num = renpy.random.randint(1, 3)
+
+        if 1 == r_num:
+            show Seraphina1 at fit_screen
+
+            s12 "[iname]，你站在公告欄前看了好久。"
+            iname "這張防詐宣導畫得很有趣，是妳做的嗎？"
+            s12 "嗯，希望大家願意多看兩眼。會太花俏嗎？"
+            iname "不會，連我都把提醒看完了。"
+            s12 "那就值得了。你的感想，我收下了。"
+
+        elif 2 == r_num:
+            show Seraphina2 at fit_screen
+
+            s12 "今天怎麼這麼安靜？有心事？"
+            iname "只是看到妳在忙，不想打斷妳。"
+            s12 "剛好告一段落。我有幾分鐘，可以聽你說。"
+            iname "那就聊聊今天遇到的趣事吧。"
+            s12 "好啊，值班時能聽到一件開心的事也不錯。"
+
+        elif 3 == r_num:
+            show Seraphina3 at fit_screen
+
+            s12 "來得真巧，我正準備下班。"
+            iname "辛苦了。今天有好好吃飯嗎？"
+            s12 "有，你上次的提醒我還記得。倒是晚餐還沒決定。"
+            iname "附近有間麵店，要不要一起去？"
+            s12 "好，等我交接完。今天換你介紹熟悉的地方給我。"
+
+    hide Seraphina1
+    hide Seraphina2
+    hide Seraphina3
+    stop music fadeout 1.0
+    return
+
+label beach_scene:
+    scene expression "images/海.png" at fullscreen
+
+    iname "今天的海……比想像中還漂亮。"
+
+    iname "風吹起來涼涼的，海浪的聲音也讓人很放鬆。"
+
+    iname "難得都來到海邊了，只站在這裡看，好像有點可惜。"
+
+    iname "嗯……下去游一下好了。"
+
+    iname "反正看起來浪也不算大。"
+
+    # 如果有游泳或海面的背景，可以在這裡切換
+    # scene beach_sea
+    # with dissolve
+
+    iname "呼……海水比我想像中的還冷。"
+
+    iname "不過游一游之後，感覺還不錯。"
+
+    iname "再往前一點好了……"
+
+    pause 1.0
+
+    iname "……咦？"
+
+    iname "奇怪，我是不是游得太遠了？"
+
+    iname "岸邊看起來……怎麼突然變得這麼遠？"
+
+    iname "算了，先游回去。"
+
+    pause 1.0
+
+    iname "呼……呼……"
+
+    iname "怎麼回事？"
+
+    iname "我明明一直往岸邊游……為什麼距離好像完全沒有變？"
+
+    iname "不行……手開始沒力了。"
+
+    iname "冷靜一點……不能慌。"
+
+    iname "慢慢游……慢慢游就好……"
+
+    pause 1.5
+
+    iname "哈……哈……"
+
+    iname "糟了……"
+
+    iname "腳……抽筋了……"
+
+    iname "等等……"
+
+    iname "有人嗎……？"
+
+    iname "救……"
+
+    pause 1.0
+
+    iname "不行……喊不出聲……"
+
+    iname "好累……"
+
+    iname "眼睛……也快睜不開了……"
+
+    iname "早知道……就不該游這麼遠……"
+
+    iname "……"
+
+    iname "海浪的聲音……"
+
+    iname "怎麼突然……變得這麼遠……"
+
+    stop music fadeout 2.0
+
+    pause 2.0
+
+    jump bad_end
+
+label bad_end:
+
+    centered "{size=60}THE END{/size}"
+
+    pause 2.0
+
+    centered "{size=38}沉入海中的夏日{/size}"
+
+    pause 3.0
 
     return
 
@@ -498,57 +748,65 @@ label school_03:
 label school_04:
     scene expression "images/中型終點站_0.png" at fullscreen
 
-    if 0 == love5:
-        "站牌旁，一名戴著眼鏡的女孩正低頭看書。"
-        show Amelia2 at fit_screen
+    menu:
+        "去警察局":
+            call police_office
 
-        iname "不好意思，往圖書館的公車是在這裡等嗎？"
-        a5 "對，下一班還要五分鐘。你也喜歡看書？"
-        iname "偶爾。妳手上那本好看嗎？"
-        a5 "很好看……差點讓我錯過公車。我叫 Amelia。"
-        iname "我叫 [iname]。車來了，我提醒妳。"
-        a5 "謝謝，那我就放心看完這一頁了。"
+        "去海邊走走":
+            call beach_scene
 
-        $ love5 = 1
+        "在這等公車":
+            if 0 == love5:
+                "站牌旁，一名戴著眼鏡的女孩正低頭看書。"
+                show Amelia2 at fit_screen
 
-    elif 1 == love5:
-        show Amelia1 at fit_screen
+                iname "不好意思，往圖書館的公車是在這裡等嗎？"
+                a5 "對，下一班還要五分鐘。你也喜歡看書？"
+                iname "偶爾。妳手上那本好看嗎？"
+                a5 "很好看……差點讓我錯過公車。我叫 Amelia。"
+                iname "我叫 [iname]。車來了，我提醒妳。"
+                a5 "謝謝，那我就放心看完這一頁了。"
 
-        a5 "[iname]，又見面了。今天也去圖書館？"
-        iname "嗯，想找妳上次看的那本書。"
-        a5 "我看完了，可以借你。"
-        iname "真的？我會好好保管的。"
-        a5 "看完再告訴我，你最喜歡哪一段。"
-        iname "好，下次就在這裡聊。"
+                $ love5 = 1
 
-        $ love5 = 2
+            elif 1 == love5:
+                show Amelia1 at fit_screen
 
-    elif 2 == love5:
-        $ r_num = renpy.random.randint(1, 3)
+                a5 "[iname]，又見面了。今天也去圖書館？"
+                iname "嗯，想找妳上次看的那本書。"
+                a5 "我看完了，可以借你。"
+                iname "真的？我會好好保管的。"
+                a5 "看完再告訴我，你最喜歡哪一段。"
+                iname "好，下次就在這裡聊。"
 
-        if 1 == r_num:
-            show Amelia1 at fit_screen
+                $ love5 = 2
 
-            iname "今天的粉紅眼鏡很適合妳。"
-            a5 "你連這個都注意到了？"
-            iname "因為剛剛一直在找妳啊。"
-            a5 "那……下次我也會留意你有沒有來。"
+            elif 2 == love5:
+                $ r_num = renpy.random.randint(1, 3)
 
-        elif 2 == r_num:
-            show Amelia2 at fit_screen
+                if 1 == r_num:
+                    show Amelia1 at fit_screen
 
-            a5 "今天想看推理故事，還是旅行散文？"
-            iname "妳推薦哪本，我就看哪本。"
-            a5 "這麼相信我？那我得認真選了。"
-            iname "慢慢選，反正公車還沒來。"
+                    iname "今天的粉紅眼鏡很適合妳。"
+                    a5 "你連這個都注意到了？"
+                    iname "因為剛剛一直在找妳啊。"
+                    a5 "那……下次我也會留意你有沒有來。"
 
-        elif 3 == r_num:
-            show Amelia3 at fit_screen
+                elif 2 == r_num:
+                    show Amelia2 at fit_screen
 
-            iname "今天打扮得很清爽，要出門走走？"
-            a5 "想去書店逛逛。你有空嗎？"
-            iname "有啊，一起去吧。"
-            a5 "太好了，這次不用一個人挑書了。"
+                    a5 "今天想看推理故事，還是旅行散文？"
+                    iname "妳推薦哪本，我就看哪本。"
+                    a5 "這麼相信我？那我得認真選了。"
+                    iname "慢慢選，反正公車還沒來。"
+
+                elif 3 == r_num:
+                    show Amelia3 at fit_screen
+
+                    iname "今天打扮得很清爽，要出門走走？"
+                    a5 "想去書店逛逛。你有空嗎？"
+                    iname "有啊，一起去吧。"
+                    a5 "太好了，這次不用一個人挑書了。"
 
     call end_run_menu
     
