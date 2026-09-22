@@ -346,23 +346,8 @@ screen main_menu():
 
     add gui.main_menu_background
 
-    ## 這個空框使主選單變暗。
-    frame:
-        style "main_menu_frame"
-
-    ## use 語句在該畫面中包含另一個畫面。主選單的實際內容在導覽畫面中。
-    use navigation
-
-    if gui.show_name:
-
-        vbox:
-            style "main_menu_vbox"
-
-            text "[config.name!t]":
-                style "main_menu_title"
-
-            text "[config.version]":
-                style "main_menu_version"
+    ## 標題畫面使用獨立的視覺樣式，遊戲內導覽仍沿用 navigation。
+    use title_menu
 
 
 style main_menu_frame is empty
