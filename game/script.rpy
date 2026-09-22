@@ -124,21 +124,21 @@ screen school_map():
         alpha False
         cache False
         # 學校_03.png
-        hotspot (int(211 * config.screen_width / 640), int(134 * config.screen_height / 480), int(122 * config.screen_width / 640), int(92 * config.screen_height / 480)) action Jump("school_03")
+        hotspot (int(211 * config.screen_width / 640), int(134 * config.screen_height / 480), int(122 * config.screen_width / 640), int(92 * config.screen_height / 480)) action Return("school_03")
         # 學校_04.png
-        hotspot (int(288 * config.screen_width / 640), int(23 * config.screen_height / 480), int(122 * config.screen_width / 640), int(92 * config.screen_height / 480)) action Jump("school_04")
+        hotspot (int(288 * config.screen_width / 640), int(23 * config.screen_height / 480), int(122 * config.screen_width / 640), int(92 * config.screen_height / 480)) action Return("school_04")
         # 學校_05.png
-        hotspot (int(273 * config.screen_width / 640), int(246 * config.screen_height / 480), int(122 * config.screen_width / 640), int(92 * config.screen_height / 480)) action Jump("school_05")
+        hotspot (int(273 * config.screen_width / 640), int(246 * config.screen_height / 480), int(122 * config.screen_width / 640), int(92 * config.screen_height / 480)) action Return("school_05")
         # 學校_06.png
-        hotspot (int(499 * config.screen_width / 640), int(174 * config.screen_height / 480), int(122 * config.screen_width / 640), int(92 * config.screen_height / 480)) action Jump("school_06")
+        hotspot (int(499 * config.screen_width / 640), int(174 * config.screen_height / 480), int(122 * config.screen_width / 640), int(92 * config.screen_height / 480)) action Return("school_06")
         # 學校_07.png
-        hotspot (int(38 * config.screen_width / 640), int(206 * config.screen_height / 480), int(122 * config.screen_width / 640), int(92 * config.screen_height / 480)) action Jump("school_07")
+        hotspot (int(38 * config.screen_width / 640), int(206 * config.screen_height / 480), int(122 * config.screen_width / 640), int(92 * config.screen_height / 480)) action Return("school_07")
         # 學校_09.png
-        hotspot (int(438 * config.screen_width / 640), int(286 * config.screen_height / 480), int(122 * config.screen_width / 640), int(92 * config.screen_height / 480)) action Jump("school_09")
+        hotspot (int(438 * config.screen_width / 640), int(286 * config.screen_height / 480), int(122 * config.screen_width / 640), int(92 * config.screen_height / 480)) action Return("school_09")
         # 學校_10.png
-        hotspot (int(141 * config.screen_width / 640), int(352 * config.screen_height / 480), int(122 * config.screen_width / 640), int(92 * config.screen_height / 480)) action Jump("school_10")
+        hotspot (int(141 * config.screen_width / 640), int(352 * config.screen_height / 480), int(122 * config.screen_width / 640), int(92 * config.screen_height / 480)) action Return("school_10")
         # 學校_11.png
-        hotspot (int(450 * config.screen_width / 640), int(49 * config.screen_height / 480), int(122 * config.screen_width / 640), int(92 * config.screen_height / 480)) action Jump("school_11")
+        hotspot (int(450 * config.screen_width / 640), int(49 * config.screen_height / 480), int(122 * config.screen_width / 640), int(92 * config.screen_height / 480)) action Return("school_11")
 
 # 遊戲從這裡開始。
 label start:
@@ -147,9 +147,11 @@ label room_scene:
 
     hide screen school_map
     scene expression "images/房間男3_2.png" at fullscreen
+    stop sound
+    play music "audio/BGM/room.ogg" fadeout 1.0 fadein 1.0
+    play sound "audio/SE/室內/時鐘1.ogg"
 
     show Sophia3 at fullscreen
-    play music "audio/BGM/room.ogg"
 
     "夢裡，一名陌生的女孩俯身看著我。"
     s1 "起床囉。"
@@ -170,22 +172,23 @@ label room_scene:
     pause 1.0
 
 label end_turn:
-    
-    stop music fadeout 2.0
-    
-    play music "audio/BGM/春.ogg"
+    scene expression "images/地圖/學校_02.png" at fullscreen
+    stop sound
+    play music "audio/BGM/春.ogg" fadeout 1.0 fadein 1.0
+    play sound "audio/SE/其他/喀.ogg"
     
     window hide
     call screen school_map
-    
-    return
+    jump expression _return
 
 label go_home:
 
     hide screen school_map
     scene expression "images/房間男3_2.png" at fullscreen
+    stop sound
+    play music "audio/BGM/room.ogg" fadeout 1.0 fadein 1.0
+    play sound "audio/SE/室內/門5.ogg"
 
-    play music "audio/BGM/room.ogg"
 
     menu:
         "去Sophia那兒看看":
@@ -207,12 +210,13 @@ label go_home:
             
             pause 1.0
             
-            call end_turn
+            jump end_turn
     
     return
 
 label girl_room:
     scene expression "images/girl_room.png" at fullscreen
+    stop sound
     play music "audio/BGM/柔和系2.ogg" fadeout 1.0 fadein 1.0
 
     if 0 == love1:
@@ -223,6 +227,7 @@ label girl_room:
         show Sophia1 at fit_screen
 
         s1 "你好，我是 Sophia。桌上有點亂，別介意。"
+        play sound "audio/SE/心情/思考.ogg"
         iname "妳的聲音……好像在哪裡聽過。"
         s1 "我們今天才第一次見面吧？"
         iname "嗯，大概是我睡迷糊了。需要幫忙整理嗎？"
@@ -243,6 +248,7 @@ label girl_room:
         iname "我也帶了餅乾，剛好配茶。"
         s1 "你怎麼知道我喜歡這種？"
         iname "不知道，只是挑了我覺得最好吃的。"
+        play sound "audio/SE/音效/輕快的聲音2.ogg"
         s1 "那看來我們滿合得來的。"
         "她把另一只杯子推到我面前，替我留出桌邊的位置。"
         iname "以後有空，還能來找妳聊天嗎？"
@@ -290,6 +296,9 @@ label girl_room:
 
 label classroom:
     scene expression "images/教室_0.png" at fullscreen
+    stop sound
+    play music "audio/BGM/學校2.ogg" fadeout 1.0 fadein 1.0
+    play sound "audio/SE/學校/上課鐘聲3.ogg"
 
     if 0 == love11:
         "教室裡，一位老師正在整理講義。"
@@ -309,6 +318,7 @@ label classroom:
         a11 "[iname]，上次的課程簡介看過了嗎？"
         iname "看過了，不過有一道例題不太懂。"
         a11 "我們一起看。先把已知條件圈起來。"
+        play sound "audio/SE/其他/叮.ogg"
         iname "啊，原來要從這裡開始！"
         a11 "沒錯。願意開口問，就是進步的第一步。"
 
@@ -343,11 +353,15 @@ label classroom:
 
 label girl_toilet:
     scene expression "images/女廁所內_2.png" at fullscreen
+    stop sound
+    play music "audio/BGM/安祥.ogg" fadeout 1.0 fadein 1.0
+    play sound "audio/SE/室內/門5.ogg"
 
     if 0 == love8:
         "我在門口聽見有人求助，便探頭確認。"
         show Juliette2 at fit_screen
 
+        play sound "audio/SE/自然/水滴落下1.ogg"
         j8 "不好意思，可以幫我叫一下工友嗎？水龍頭關不緊。"
         iname "好，我這就去。"
         j8 "謝謝！我叫 Juliette。"
@@ -395,7 +409,9 @@ label girl_toilet:
 
 label police_office:
     scene expression "images/police.png" at fullscreen
+    stop sound
     play music "audio/BGM/冷靜系.ogg" fadeout 1.0 fadein 1.0
+    play sound "audio/SE/室內/門5.ogg"
 
     if 0 == love12:
         "我把在公車站撿到的錢包帶進警察局，一名女警從櫃檯後抬起頭。"
@@ -422,6 +438,7 @@ label police_office:
         iname "太好了，我一直怕裡面有什麼急用的東西。"
         s12 "你看起來比失主還緊張呢。"
         iname "換成我弄丟錢包，大概連午餐都沒著落了。"
+        play sound "audio/SE/音效/輕快的聲音2.ogg"
         "她原本認真的神情放鬆下來，輕輕笑了一聲。"
         s12 "那你可要收好自己的。下次見面，希望也只是這樣輕鬆聊聊。"
         iname "好，妳也別忙到忘記吃午餐。"
@@ -461,11 +478,13 @@ label police_office:
     hide Seraphina1
     hide Seraphina2
     hide Seraphina3
-    stop music fadeout 1.0
     return
 
 label beach_scene:
     scene expression "images/海.png" at fullscreen
+    stop sound
+    play music "audio/BGM/夏.ogg" fadeout 1.0 fadein 1.0
+    play sound "audio/SE/人/步行.ogg"
 
     iname "今天的海……比想像中還漂亮。"
 
@@ -491,6 +510,8 @@ label beach_scene:
 
     iname "……咦？"
 
+    play music "audio/BGM/恐怖.ogg" fadeout 1.0 fadein 1.0
+    play sound "audio/SE/人/心跳鼓動.ogg" loop
     iname "奇怪，我是不是游得太遠了？"
 
     iname "岸邊看起來……怎麼突然變得這麼遠？"
@@ -541,6 +562,7 @@ label beach_scene:
 
     iname "怎麼突然……變得這麼遠……"
 
+    stop sound fadeout 2.0
     stop music fadeout 2.0
 
     pause 2.0
@@ -548,6 +570,10 @@ label beach_scene:
     jump bad_end
 
 label bad_end:
+    scene black
+    stop sound fadeout 1.0
+    play music "audio/BGM/恐怖.ogg" fadeout 1.0 fadein 1.0
+    play sound "audio/SE/感情音效/短音03.ogg"
 
     centered "{size=60}THE END{/size}"
 
@@ -560,15 +586,19 @@ label bad_end:
     return
 
 label end_run_menu:
+    stop sound fadeout 0.5
     
     menu:
         "回家":
-            call go_home
+            jump go_home
         "再到處逛逛":
-            call end_turn
+            jump end_turn
 
 label school_03:
     scene expression "images/校舍2_0.png" at fullscreen
+    stop sound
+    play music "audio/BGM/女主角.ogg" fadeout 1.0 fadein 1.0
+    play sound "audio/SE/人/步行.ogg"
     
     if 0 == love3:
         "午後的陽光從校舍旁的樹葉間灑落，微風吹過，帶著淡淡的青草香。"
@@ -621,6 +651,7 @@ label school_03:
         
         show Victoria2 at fullscreen
     
+        play sound "audio/SE/人/心跳鼓動.ogg"
         "距離突然拉近，讓我下意識往後退了一小步。"
 
         $ love3 = 1
@@ -637,6 +668,7 @@ label school_03:
     
         iname "之前……"
     
+        play sound "audio/SE/心情/思考.ogg"
         "我想了一下，隱約記得之前確實有這麼一回事。"
     
         iname "原來那時候妳也在？"
@@ -735,7 +767,8 @@ label school_03:
         
         v3 "那就麻煩你囉。" 
         
-        "女孩走到我的身旁。" "淡淡的髮香隨著微風飄來。" 
+        "女孩走到我的身旁。"
+        "淡淡的髮香隨著微風飄來。"
         
         v3 "走吧。" 
         
@@ -743,17 +776,20 @@ label school_03:
         
         "我們並肩沿著校舍旁的小路向前走去。"
     
-    call end_run_menu
+    jump end_run_menu
     
 label school_04:
     scene expression "images/中型終點站_0.png" at fullscreen
+    stop sound
+    play music "audio/BGM/冷靜系.ogg" fadeout 1.0 fadein 1.0
+    play sound "audio/SE/人/步行.ogg"
 
     menu:
         "去警察局":
             call police_office
 
         "去海邊走走":
-            call beach_scene
+            jump beach_scene
 
         "在這等公車":
             if 0 == love5:
@@ -774,6 +810,7 @@ label school_04:
 
                 a5 "[iname]，又見面了。今天也去圖書館？"
                 iname "嗯，想找妳上次看的那本書。"
+                play sound "audio/SE/其他/叮.ogg"
                 a5 "我看完了，可以借你。"
                 iname "真的？我會好好保管的。"
                 a5 "看完再告訴我，你最喜歡哪一段。"
@@ -808,10 +845,13 @@ label school_04:
                     iname "有啊，一起去吧。"
                     a5 "太好了，這次不用一個人挑書了。"
 
-    call end_run_menu
+    jump end_run_menu
     
 label school_05:
     scene expression "images/走廊_0.png" at fullscreen
+    stop sound
+    play music "audio/BGM/學校2.ogg" fadeout 1.0 fadein 1.0
+    play sound "audio/SE/人/步行.ogg"
     menu:
         "前往教室":
             call classroom
@@ -835,6 +875,7 @@ label school_05:
 
                 a9 "[iname]！上次的海報，已經有人來報名了。"
                 iname "看來妳的畫很受歡迎。"
+                play sound "audio/SE/音效/輕快的聲音2.ogg"
                 a9 "也有你的功勞。這張小書籤送你。"
                 iname "也是妳畫的？我會好好收藏。"
                 a9 "你喜歡就好，下次再畫別的給你看。"
@@ -865,10 +906,13 @@ label school_05:
                     iname "可以，不過別把我畫得太呆。"
                     a9 "放心，我會畫出你最好看的樣子。"
             
-    call end_run_menu
+    jump end_run_menu
     
 label school_06:
     scene expression "images/校舍裡_0.png" at fullscreen
+    stop sound
+    play music "audio/BGM/柔和系2.ogg" fadeout 1.0 fadein 1.0
+    play sound "audio/SE/室內/門5.ogg"
     menu:
         "前往女廁":
             call girl_toilet
@@ -879,6 +923,7 @@ label school_06:
                 show Rosalie2 at fit_screen
 
                 iname "這張也是妳的嗎？"
+                play sound "audio/SE/心情/唉呀呀.ogg"
                 r10 "對！謝謝你，剛剛被風吹散了。"
                 iname "我幫妳壓住這邊吧。"
                 r10 "太好了。我叫 Rosalie，你呢？"
@@ -922,10 +967,13 @@ label school_06:
                     iname "那就再聊一會兒吧。"
                     r10 "好呀，我不趕時間。"
             
-    call end_run_menu
+    jump end_run_menu
     
 label school_07:
     scene expression "images/操場夏_0.png" at fullscreen
+    stop sound
+    play music "audio/BGM/夏.ogg" fadeout 1.0 fadein 1.0
+    play sound "audio/SE/人/步行.ogg"
 
     if 0 == love2:
 
@@ -949,6 +997,7 @@ label school_07:
     
         iname "嘿！"
     
+        play sound "audio/SE/其他/咚.ogg"
         i2 "哇！漂亮！正中紅心！"
     
         iname "只是把球踢回去而已，沒那麼誇張吧。"
@@ -1058,6 +1107,7 @@ label school_07:
     
         iname "喂，我還沒準備好！"
     
+        play sound "audio/SE/人/步行.ogg"
         i2 "三、二、一——跑！"
     
         iname "喂！"
@@ -1076,10 +1126,13 @@ label school_07:
     
         i2 "那就來追我啊！"
 
-    call end_run_menu
+    jump end_run_menu
 
 label school_09:
     scene expression "images/中庭秋_1.png" at fullscreen
+    stop sound
+    play music "audio/BGM/秋.ogg" fadeout 1.0 fadein 1.0
+    play sound "audio/SE/人/步行.ogg"
 
     if 0 == love7:
         "中庭的長椅旁，一名女孩正伸手接住飄落的葉子。"
@@ -1097,6 +1150,7 @@ label school_09:
     elif 1 == love7:
         show Gabriella2 at fit_screen
 
+        play sound "audio/SE/音效/輕快的聲音2.ogg"
         g7 "[iname]，書籤做好了，這張送你。"
         iname "是我撿的那片！妳今天穿的是社團服裝？"
         g7 "嗯，剛練習完茶會接待，就來這裡等你。"
@@ -1134,10 +1188,13 @@ label school_09:
             g7 "偶爾也想只看風景，不急著做什麼。"
             iname "那我們慢慢走。"
 
-    call end_run_menu
+    jump end_run_menu
 
 label school_10:
     scene expression "images/游泳池_0.png" at fullscreen
+    stop sound
+    play music "audio/BGM/春.ogg" fadeout 1.0 fadein 1.0
+    play sound "audio/SE/自然/水滴落下1.ogg"
 
     if 0 == love4:
         "泳池的水面映著陽光，一名女孩正在池邊休息。"
@@ -1173,6 +1230,7 @@ label school_10:
             iname "今天是天使來泳池散步？"
             o4 "是活動的服裝啦！剛拍完照，順路來找你。"
             iname "很適合妳。要在這裡再拍一張嗎？"
+            play sound "audio/SE/其他/喀.ogg"
             o4 "好啊，把水面的光也拍進去喔。"
 
         elif 2 == r_num:
@@ -1191,10 +1249,13 @@ label school_10:
             o4 "嗯！有你加油，感覺能再快一點。"
             iname "交給我吧。準備好了就開始！"
 
-    call end_run_menu
+    jump end_run_menu
 
 label school_11:
     scene expression "images/校門外冬_0.png" at fullscreen
+    stop sound
+    play music "audio/BGM/冬.ogg" fadeout 1.0 fadein 1.0
+    play sound "audio/SE/人/步行.ogg"
 
     if 0 == love6:
         "走出校門時，一張傳單被風吹到了我的腳邊。"
@@ -1230,6 +1291,7 @@ label school_11:
             c6 "可以幫我拍張照嗎？想把校門也拍進去。"
             iname "沒問題，站這邊光線比較好。"
             c6 "記得把藍色髮帶也拍清楚喔。"
+            play sound "audio/SE/其他/喀.ogg"
             iname "交給我，笑一個！"
 
         elif 2 == r_num:
@@ -1248,7 +1310,7 @@ label school_11:
             c6 "不用，今天只想輕鬆聊聊天。"
             iname "那就慢慢走，我聽妳說。"
 
-    call end_run_menu
+    jump end_run_menu
 
 
     return

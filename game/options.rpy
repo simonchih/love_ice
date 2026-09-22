@@ -55,7 +55,7 @@ define config.has_voice = True
 ## 取消註解以下行以設定玩家在主選單時播放的音訊檔案。該檔案將繼續在遊戲中播放，
 ## 直到停止或播放另一個檔案。
 
-# define config.main_menu_music = "main-menu-theme.ogg"
+define config.main_menu_music = "audio/BGM/大小姐.ogg"
 
 
 ## 過渡 ##########################################################################
