@@ -94,22 +94,28 @@ style frame:
 
 screen say(who, what):
 
+    # 側像先繪製；正文面板始終位於其上，避免遮住文字。
+    if not renpy.variant("small"):
+        add SideImage() xalign 0.0 yalign 1.0
+
     window:
         id "window"
 
-        if who is not None:
+        vbox:
+            spacing 16
+            xfill True
 
-            window:
-                id "namebox"
-                style "namebox"
-                text who id "who"
+            if who is not None:
+                window:
+                    id "namebox"
+                    style "dialogue_namebox"
+                    text who id "who"
+            else:
+                text "STORY / 故事":
+                    style "dialogue_narration_label"
 
-        text what id "what"
-
-
-    ## 如果有側面影像，請將其顯示在文字上方。不要顯示在手機版本上 - 沒有空間。
-    if not renpy.variant("small"):
-        add SideImage() xalign 0.0 yalign 1.0
+            add Solid("#d8ba883f") xsize 1264 ysize 1
+            text what id "what"
 
 
 ## 使名稱框可用於透過角色物件進行樣式設定。
@@ -125,13 +131,14 @@ style namebox is default
 style namebox_label is say_label
 
 
-style window:
+style window is empty:
     xalign 0.5
-    xfill True
-    yalign gui.textbox_yalign
-    ysize gui.textbox_height
-
-    background Image("gui/textbox.png", xalign=0.5, yalign=1.0)
+    yalign 1.0
+    yoffset -84
+    xsize 1344
+    yminimum 278
+    padding (40, 24, 40, 30)
+    background Frame("gui/dialogue/panel.svg", 28, 28, 28, 28)
 
 style namebox:
     xpos gui.name_xpos
@@ -151,11 +158,23 @@ style say_label:
 style say_dialogue:
     properties gui.text_properties("dialogue")
 
-    xpos gui.dialogue_xpos
-    xsize gui.dialogue_width
-    ypos gui.dialogue_ypos
-
+    # 在 vbox 中自然換行；面板隨文字增高，不以固定高度裁切。
+    xsize 1264
+    line_spacing 8
+    color "#fff5e7"
+    outlines [(1, "#180f0acc", 0, 1)]
     adjust_spacing False
+
+style dialogue_namebox is empty:
+    padding (16, 5, 16, 5)
+    background Frame("gui/dialogue/name.svg", 12, 12, 12, 12)
+    xmaximum 1264
+
+style dialogue_narration_label is default:
+    size 20
+    color "#dec39e"
+    kerning 2.0
+
 
 ## 輸入畫面 ########################################################################
 ##
@@ -172,9 +191,7 @@ screen input(prompt):
 
         vbox:
             xanchor gui.dialogue_text_xalign
-            xpos gui.dialogue_xpos
             xsize gui.dialogue_width
-            ypos gui.dialogue_ypos
 
             text prompt style "input_prompt"
             input id "input"
@@ -261,12 +278,21 @@ style quick_button_text is button_text
 style quick_menu:
     xalign 0.5
     yalign 1.0
+    yoffset -14
+    spacing 8
 
 style quick_button:
-    properties gui.button_properties("quick_button")
+    padding (16, 10, 16, 10)
+    background Frame("gui/dialogue/quick_idle.svg", 12, 12, 12, 12)
+    hover_background Frame("gui/dialogue/quick_hover.svg", 12, 12, 12, 12)
+    selected_background Frame("gui/dialogue/quick_hover.svg", 12, 12, 12, 12)
 
 style quick_button_text:
     properties gui.text_properties("quick_button")
+    idle_color "#dccab5"
+    hover_color "#ffffff"
+    selected_color "#ffe0a7"
+    insensitive_color "#a0918080"
 
 
 ################################################################################
@@ -1496,7 +1522,7 @@ screen quick_menu():
 
 style window:
     variant "small"
-    background "gui/phone/textbox.png"
+    yminimum 340
 
 style radio_button:
     variant "small"
@@ -1577,3 +1603,12 @@ style slider_vbox:
 style slider_slider:
     variant "small"
     xsize 900
+
+# 觸控版也將快捷列限制在對話框下方的獨立區域。
+style quick_button:
+    variant "touch"
+    padding (30, 10, 30, 10)
+
+style say_label:
+    variant "small"
+    size 38

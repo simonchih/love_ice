@@ -67,7 +67,7 @@ define gui.interface_text_font = "SourceHanSansLite.ttf"
 define gui.text_size = 33
 
 ## 角色名稱的大小
-define gui.name_text_size = 45
+define gui.name_text_size = 30
 
 ## 遊戲使用者介面中的文字的大小
 define gui.interface_text_size = 33
@@ -122,11 +122,11 @@ define gui.namebox_tile = False
 
 ## 對話相對於文字框的位置。這些可以是相對於文字方塊左側或頂端的整數像素，或相對
 ## 於中心的 0.5 個像素
-define gui.dialogue_xpos = 402
+define gui.dialogue_xpos = 92
 define gui.dialogue_ypos = 75
 
 ## 對話文字的最大寬度，以像素為單位
-define gui.dialogue_width = 1116
+define gui.dialogue_width = 1264
 
 ## 對話文字的水平對齊方式。左對齊可以為 0.0，居中對齊可以為 0.5，右對齊可以為
 ## 1.0
@@ -416,8 +416,8 @@ init python:
         ## 調整文字框的位置
         gui.textbox_height = 360
         gui.name_xpos = 120
-        gui.dialogue_xpos = 135
-        gui.dialogue_width = 1650
+        gui.dialogue_xpos = 92
+        gui.dialogue_width = 1264
 
         ## 改變各種東西的大小和間距。
         gui.slider_size = 54
