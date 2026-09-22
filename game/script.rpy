@@ -912,7 +912,7 @@ label school_06:
     scene expression "images/校舍裡_0.png" at fullscreen
     stop sound
     play music "audio/BGM/柔和系2.ogg" fadeout 1.0 fadein 1.0
-    play sound "audio/SE/室內/門5.ogg"
+    
     menu:
         "前往女廁":
             call girl_toilet
