@@ -135,6 +135,9 @@ define config.save_directory = "love_ice-1789810777"
 ## 圖示 ##########################################################################
 ##
 ## 顯示在工作列或擴充座上的圖示。
+## gui/window_icon.png 用於遊戲執行時的視窗圖示。
+## 發行版的 Windows 執行檔與 macOS App 圖示分別由專案根目錄的
+## icon.ico 與 icon.icns 提供；更換後須重新 Build Distributions。
 
 define config.window_icon = "gui/window_icon.png"
 
