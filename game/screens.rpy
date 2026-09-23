@@ -1,13 +1,9 @@
-﻿################################################################################
-## 初始化
-################################################################################
+## Initialization
 
 init offset = -1
 
 
-################################################################################
-## 樣式
-################################################################################
+## Styles
 
 style default:
     properties gui.text_properties()
@@ -77,24 +73,21 @@ style frame:
 
 
 
-################################################################################
-## 遊戲內畫面
-################################################################################
+## In-game screens
 
 
-## Say 畫面 ######################################################################
-##
-## Say 畫面用於向玩家顯示對話。它有兩個參數 who 和 what，分別是說話角色的名字和
-## 要顯示的文字。（who 參數可以為 None 如果沒有給出名字。）
-##
-## 此畫面必須建立 id 為 "what" 的可顯示文字，因為 Ren'Py 使用它來管理文字顯示。
-## 它還可以建立 id "who" 和 id "window" 的可顯示文字應用程式樣式屬性。
-##
+## Say screen
+## The say screen is used to display dialogue to the player. It takes two parameters,
+## who and what, which are the name of the speaking character and the text to be
+## displayed, respectively. (The who parameter can be None if no name is given.)
+## This screen must create a text displayable with id "what", as Ren'Py uses this to
+## manage text display. It can also create displayables with id "who" and id "window" to
+## apply style properties.
 ## https://www.renpy.org/doc/html/screen_special.html#say
 
 screen say(who, what):
 
-    # 側像先繪製；正文面板始終位於其上，避免遮住文字。
+    # Draw the side image first so it cannot cover the dialogue panel.
     if not renpy.variant("small"):
         add SideImage() xalign 0.0 yalign 1.0
 
@@ -111,14 +104,14 @@ screen say(who, what):
                     style "dialogue_namebox"
                     text who id "who"
             else:
-                text "STORY / 故事":
+                text "STORY":
                     style "dialogue_narration_label"
 
             add Solid("#d8ba883f") xsize 1264 ysize 1
             text what id "what"
 
 
-## 使名稱框可用於透過角色物件進行樣式設定。
+## Make the namebox available for styling through the Character object.
 init python:
     config.character_id_prefixes.append('namebox')
 
@@ -158,7 +151,7 @@ style say_label:
 style say_dialogue:
     properties gui.text_properties("dialogue")
 
-    # 在 vbox 中自然換行；面板隨文字增高，不以固定高度裁切。
+    # Wrap within the vbox and let the panel grow with the text instead of clipping it.
     xsize 1264
     line_spacing 8
     color "#fff5e7"
@@ -176,12 +169,11 @@ style dialogue_narration_label is default:
     kerning 2.0
 
 
-## 輸入畫面 ########################################################################
-##
-## 此畫面用於顯示 renpy.input 。prompt 參數用於傳入文字提示。
-##
-## 此畫面必須建立一個可顯示的輸入，透過 id "input" 以接受各種輸入參數。
-##
+## Input screen
+## This screen is used to display renpy.input. The prompt parameter is used to pass a
+## text prompt in.
+## This screen must create an input displayable with id "input" to accept the various
+## input parameters.
 ## https://www.renpy.org/doc/html/screen_special.html#input
 
 screen input(prompt):
@@ -207,11 +199,9 @@ style input:
     xmaximum gui.dialogue_width
 
 
-## 選擇畫面 ########################################################################
-##
-## 此畫面用於顯示選單語句所呈現的遊戲內選項。第一個參數，項目，是一個物件列表，
-## 每個物件都有標題和操作欄位。
-##
+## Choice screen
+## This screen is used to display the in-game choices presented by the menu statement.
+## The one parameter, items, is a list of objects, each with caption and action fields.
 ## https://www.renpy.org/doc/html/screen_special.html#choice
 
 screen choice(items):
@@ -240,13 +230,12 @@ style choice_button_text is default:
     properties gui.text_properties("choice_button")
 
 
-## 快捷選單畫面 ######################################################################
-##
-## 快捷選單顯示在遊戲中，以便輕鬆存取遊戲外選單。
+## Quick Menu screen
+## The quick menu is displayed in-game to provide easy access to the out-of-game menus.
 
 screen quick_menu():
 
-    ## 確保它出現在其他螢幕的頂端。
+    ## Ensure this appears on top of other screens.
     zorder 100
 
     if quick_menu:
@@ -255,17 +244,18 @@ screen quick_menu():
             style_prefix "quick"
             style "quick_menu"
 
-            textbutton _("返回") action Rollback()
-            textbutton _("歷史") action ShowMenu('history')
-            textbutton _("略過") action Skip() alternate Skip(fast=True, confirm=True)
-            textbutton _("自動") action Preference("auto-forward", "toggle")
-            textbutton _("儲存") action ShowMenu('save')
-            textbutton _("Q.儲存") action QuickSave()
-            textbutton _("Q.讀取") action QuickLoad()
-            textbutton _("設定") action ShowMenu('preferences')
+            textbutton _("Back") action Rollback()
+            textbutton _("History") action ShowMenu('history')
+            textbutton _("Skip") action Skip() alternate Skip(fast=True, confirm=True)
+            textbutton _("Auto") action Preference("auto-forward", "toggle")
+            textbutton _("Save") action ShowMenu('save')
+            textbutton _("Q.Save") action QuickSave()
+            textbutton _("Q.Load") action QuickLoad()
+            textbutton _("Settings") action ShowMenu('preferences')
 
 
-## 此代碼確保只要玩家沒有明確隱藏介面， quick_menu 畫面就會在遊戲中顯示。
+## This code ensures that the quick_menu screen is displayed in-game, whenever the
+## player has not explicitly hidden the interface.
 init python:
     config.overlay_screens.append("quick_menu")
 
@@ -295,13 +285,11 @@ style quick_button_text:
     insensitive_color "#a0918080"
 
 
-################################################################################
-## 主選單和遊戲選單畫面
-################################################################################
+## Main and Game Menu Screens
 
-## 導覽畫面 ########################################################################
-##
-## 此畫面包含在主選單和遊戲選單中，並提供其他選單的導覽以及開始遊戲的導覽。
+## Navigation screen
+## This screen is included in the main and game menus, and provides navigation to other
+## menus, and to start the game.
 
 screen navigation():
 
@@ -315,37 +303,37 @@ screen navigation():
 
         if main_menu:
 
-            textbutton _("開始") action Start()
+            textbutton _("Start") action Start()
 
         else:
 
-            textbutton _("歷史") action ShowMenu("history")
+            textbutton _("History") action ShowMenu("history")
 
-            textbutton _("儲存") action ShowMenu("save")
+            textbutton _("Save") action ShowMenu("save")
 
-        textbutton _("載入") action ShowMenu("load")
+        textbutton _("Load") action ShowMenu("load")
 
-        textbutton _("設定") action ShowMenu("preferences")
+        textbutton _("Settings") action ShowMenu("preferences")
 
         if _in_replay:
 
-            textbutton _("結束回想") action EndReplay(confirm=True)
+            textbutton _("End Replay") action EndReplay(confirm=True)
 
         elif not main_menu:
 
-            textbutton _("標題畫面") action MainMenu()
+            textbutton _("Main Menu") action MainMenu()
 
-        textbutton _("關於") action ShowMenu("about")
+        textbutton _("About") action ShowMenu("about")
 
         if renpy.variant("pc") or (renpy.variant("web") and not renpy.variant("mobile")):
 
-            ## 幫助對於行動裝置來說是不必要或不相關的。
-            textbutton _("説明") action ShowMenu("help")
+            ## Help isn't necessary or relevant to mobile devices.
+            textbutton _("Help") action ShowMenu("help")
 
         if renpy.variant("pc"):
 
-            ## 結束按鈕在 iOS 上被禁止，在 Android 和 Web 上則不必要。
-            textbutton _("離開") action Quit(confirm=not main_menu)
+            ## The quit button is banned on iOS and unnecessary on Android and Web.
+            textbutton _("Quit") action Quit(confirm=not main_menu)
 
 
 style navigation_button is gui_button
@@ -359,20 +347,18 @@ style navigation_button_text:
     properties gui.text_properties("navigation_button")
 
 
-## 主選單畫面 #######################################################################
-##
-## 用於在 Ren'Py 啟動時顯示主選單。
-##
+## Main Menu screen
+## Used to display the main menu when Ren'Py starts.
 ## https://www.renpy.org/doc/html/screen_special.html#main-menu
 
 screen main_menu():
 
-    ## 這可確保替換任何其他選單畫面。
+    ## This ensures that any other menu screen is replaced.
     tag menu
 
     add gui.main_menu_background
 
-    ## 標題畫面使用獨立的視覺樣式，遊戲內導覽仍沿用 navigation。
+    ## Use the custom title design here and navigation for in-game menus.
     use title_menu
 
 
@@ -405,13 +391,12 @@ style main_menu_version:
     properties gui.text_properties("version")
 
 
-## 遊戲選單畫面 ######################################################################
-##
-## 這列出了遊戲選單畫面的基本公共結構。它透過畫面標題進行呼叫，並顯示背景、標題
-## 和導覽。
-##
-## 滾動參數可以是 None，或者是 "viewport" 與 "vpgrid" 的其中之一。此畫面是要與一
-## 個或多個子畫面一起使用，這些子畫面被嵌入（放置）在其中。
+## Game Menu screen
+## This lays out the basic common structure of a game menu screen. It's called with the
+## screen title, and displays the background, title, and navigation.
+## The scroll parameter can be None, or one of "viewport" or "vpgrid". This screen is
+## intended to be used with one or more children, which are transcluded (placed) inside
+## it.
 
 screen game_menu(title, scroll=None, yinitial=0.0, spacing=0):
 
@@ -427,7 +412,7 @@ screen game_menu(title, scroll=None, yinitial=0.0, spacing=0):
 
         hbox:
 
-            ## 為導覽部分保留空間。
+            ## Reserve space for the navigation section.
             frame:
                 style "game_menu_navigation_frame"
 
@@ -473,7 +458,7 @@ screen game_menu(title, scroll=None, yinitial=0.0, spacing=0):
 
     use navigation
 
-    textbutton _("返回"):
+    textbutton _("Back"):
         style "return_button"
 
         action Return()
@@ -513,7 +498,7 @@ style game_menu_content_frame:
     top_margin 15
 
 style game_menu_viewport:
-    xsize 1380
+    xsize (config.screen_width - 540)
 
 style game_menu_vscrollbar:
     unscrollable gui.unscrollable
@@ -536,32 +521,31 @@ style return_button:
     yoffset -45
 
 
-## 關於畫面 ########################################################################
-##
-## 此畫面提供有關遊戲和Ren'Py的製作人員名單和版權資訊。
-##
-## 這個畫面沒有什麼特別的，因此它也可以作為如何製作自訂螢幕的範例。
+## About screen
+## This screen gives credit and copyright information about the game and Ren'Py.
+## There's nothing special about this screen, and hence it also serves as an example of
+## how to make a custom screen.
 
 screen about():
 
     tag menu
 
-    ## 此 use 語句包含此畫面中的 game_menu 畫面。然後，vbox 子項將包含在
-    ## game_menu 畫面內的視口內
-    use game_menu(_("關於"), scroll="viewport"):
+    ## This use statement includes the game_menu screen inside this one. The vbox child
+    ## is then included inside the viewport inside the game_menu screen.
+    use game_menu(_("About"), scroll="viewport"):
 
         style_prefix "about"
 
         vbox:
 
             label "[config.name!t]"
-            text _("版本 [config.version!t]\n")
+            text _("Version [config.version!t]\n")
 
-            ## gui.about 通常在 options.rpy 中設定。
+            ## gui.about is usually set in options.rpy.
             if gui.about:
                 text "[gui.about!t]\n"
 
-            text _("使用 {a=https://www.renpy.org/}Ren'Py{/a} [renpy.version_only] 製作。 \n\n[renpy.license!t]")
+            text _("Made with {a=https://www.renpy.org/}Ren'Py{/a} [renpy.version_only].\n\n[renpy.license!t]")
 
 
 style about_label is gui_label
@@ -572,40 +556,40 @@ style about_label_text:
     size gui.label_text_size
 
 
-## 載入和儲存畫面 #####################################################################
-##
-## 這些畫面負責讓玩家儲存遊戲並再次載入。由於它們幾乎共享所有共同點，因此兩者都
-## 是透過第三個畫面 file_slots 實現的。
-##
-## https://www.renpy.org/doc/html/screen_special.html#save https://
-## www.renpy.org/doc/html/screen_special.html#load
+## Load and Save screens
+## These screens are responsible for letting the player save the game and load it again.
+## Since they share nearly everything in common, both are implemented in terms of a
+## third screen, file_slots.
+## https://www.renpy.org/doc/html/screen_special.html#save
+## https://www.renpy.org/doc/html/screen_special.html#load
 
 screen save():
 
     tag menu
 
-    use file_slots(_("儲存"))
+    use file_slots(_("Save"))
 
 
 screen load():
 
     tag menu
 
-    use file_slots(_("載入"))
+    use file_slots(_("Load"))
 
 
 screen file_slots(title):
 
-    default page_name_value = FilePageNameInputValue(pattern=_("頁面 {}"), auto=_("自動儲存"), quick=_("快速儲存"))
+    default page_name_value = FilePageNameInputValue(pattern=_("Page {}"), auto=_("Automatic saves"), quick=_("Quick saves"))
 
     use game_menu(title):
 
         fixed:
 
-            ## 這確保輸入將在任何按鈕之前獲得輸入事件。
+            ## This ensures the input will get the enter event before any of the buttons
+            ## do.
             order_reverse True
 
-            ## 頁面名稱，可以透過點選按鈕進行編輯。
+            ## The page name, which can be edited by clicking on a button.
             button:
                 style "page_label"
 
@@ -617,7 +601,7 @@ screen file_slots(title):
                     style "page_label_text"
                     value page_name_value
 
-            ## 存檔槽的網格。
+            ## The grid of file slots.
             grid gui.file_slot_cols gui.file_slot_rows:
                 style_prefix "slot"
 
@@ -637,7 +621,7 @@ screen file_slots(title):
 
                         add FileScreenshot(slot) xalign 0.5
 
-                        text FileTime(slot, format=_("{#file_time}%A, %B %d %Y, %H:%M"), empty=_("空槽")):
+                        text FileTime(slot, format=_("{#file_time}%A, %B %d %Y, %H:%M"), empty=_("Empty slot")):
                             style "slot_time_text"
 
                         text FileSaveName(slot):
@@ -645,7 +629,7 @@ screen file_slots(title):
 
                         key "save_delete" action FileDelete(slot)
 
-            ## 存取其他頁面的按鈕。
+            ## Buttons to access other pages.
             vbox:
                 style_prefix "page"
 
@@ -666,7 +650,7 @@ screen file_slots(title):
                     if config.has_quicksave:
                         textbutton _("{#quick_page}Q") action FilePage("quick")
 
-                    ## range(1, 10) 給出從 1 到 9 的數字。
+                    ## range(1, 10) gives the numbers from 1 to 9.
                     for page in range(1, 10):
                         textbutton "[page]" action FilePage(page)
 
@@ -675,11 +659,11 @@ screen file_slots(title):
 
                 if config.has_sync:
                     if CurrentScreenName() == "save":
-                        textbutton _("上傳同步"):
+                        textbutton _("Upload Sync"):
                             action UploadSync()
                             xalign 0.5
                     else:
-                        textbutton _("下載同步"):
+                        textbutton _("Download Sync"):
                             action DownloadSync()
                             xalign 0.5
 
@@ -717,17 +701,16 @@ style slot_button_text:
     properties gui.text_properties("slot_button")
 
 
-## 首選項畫面 #######################################################################
-##
-## 首選項畫面允許玩家設定遊戲以更好地適合自己。
-##
+## Preferences screen
+## The preferences screen allows the player to configure the game to better suit
+## themselves.
 ## https://www.renpy.org/doc/html/screen_special.html#preferences
 
 screen preferences():
 
     tag menu
 
-    use game_menu(_("設定"), scroll="viewport"):
+    use game_menu(_("Settings"), scroll="viewport"):
 
         vbox:
 
@@ -738,19 +721,19 @@ screen preferences():
 
                     vbox:
                         style_prefix "radio"
-                        label _("顯示")
-                        textbutton _("視窗") action Preference("display", "window")
-                        textbutton _("全螢幕") action Preference("display", "fullscreen")
+                        label _("Display")
+                        textbutton _("Window") action Preference("display", "window")
+                        textbutton _("Fullscreen") action Preference("display", "fullscreen")
 
                 vbox:
                     style_prefix "check"
-                    label _("略過")
-                    textbutton _("未讀文字") action Preference("skip", "toggle")
-                    textbutton _("選擇後") action Preference("after choices", "toggle")
-                    textbutton _("過渡") action InvertSelected(Preference("transitions", "toggle"))
+                    label _("Skip")
+                    textbutton _("Unseen Text") action Preference("skip", "toggle")
+                    textbutton _("After Choices") action Preference("after choices", "toggle")
+                    textbutton _("Transitions") action InvertSelected(Preference("transitions", "toggle"))
 
-                ## 可以在此處新增 "radio_pref" 或 "check_pref" 類型的其他 vbox，
-                ## 以新增其他建立者定義的首選項。
+                ## Additional vboxes of type "radio_pref" or "check_pref" can be added
+                ## here, to add additional creator-defined preferences.
 
             null height (4 * gui.pref_spacing)
 
@@ -760,46 +743,46 @@ screen preferences():
 
                 vbox:
 
-                    label _("文字顯示速度")
+                    label _("Text Speed")
 
                     bar value Preference("text speed")
 
-                    label _("自動前進時間")
+                    label _("Auto-Forward Time")
 
                     bar value Preference("auto-forward time")
 
                 vbox:
 
                     if config.has_music:
-                        label _("音樂音量")
+                        label _("Music Volume")
 
                         hbox:
                             bar value Preference("music volume")
 
                     if config.has_sound:
 
-                        label _("音效音量")
+                        label _("Sound Volume")
 
                         hbox:
                             bar value Preference("sound volume")
 
                             if config.sample_sound:
-                                textbutton _("測試") action Play("sound", config.sample_sound)
+                                textbutton _("Test") action Play("sound", config.sample_sound)
 
 
                     if config.has_voice:
-                        label _("語音音量")
+                        label _("Voice Volume")
 
                         hbox:
                             bar value Preference("voice volume")
 
                             if config.sample_voice:
-                                textbutton _("測試") action Play("voice", config.sample_voice)
+                                textbutton _("Test") action Play("voice", config.sample_voice)
 
                     if config.has_music or config.has_sound or config.has_voice:
                         null height gui.pref_spacing
 
-                        textbutton _("全部靜音"):
+                        textbutton _("Mute All"):
                             action Preference("all mute", "toggle")
                             style "mute_all_button"
 
@@ -875,21 +858,20 @@ style slider_vbox:
     xsize 675
 
 
-## 歷史畫面 ########################################################################
-##
-## 這是向玩家顯示對話歷史記錄的畫面。 雖然這個畫面沒有什麼特別的，但它必須存取儲
-## 存在 _history_list 中的對話歷史記錄。
-##
+## History screen
+## This is a screen that displays the dialogue history to the player. While there isn't
+## anything special about this screen, it does have to access the dialogue history
+## stored in _history_list.
 ## https://www.renpy.org/doc/html/history.html
 
 screen history():
 
     tag menu
 
-    ## 避免預測該螢幕，因為它可能非常大。
+    ## Avoid predicting this screen, as it can be very large.
     predict False
 
-    use game_menu(_("歷史"), scroll=("vpgrid" if gui.history_height else "viewport"), yinitial=1.0, spacing=gui.history_spacing):
+    use game_menu(_("History"), scroll=("vpgrid" if gui.history_height else "viewport"), yinitial=1.0, spacing=gui.history_spacing):
 
         style_prefix "history"
 
@@ -897,7 +879,7 @@ screen history():
 
             window:
 
-                ## 如果 history_height 為None，這會正確排列事物。
+                ## This lays things out properly if history_height is None.
                 has fixed:
                     yfit True
 
@@ -907,7 +889,7 @@ screen history():
                         style "history_name"
                         substitute False
 
-                        ## 從角色中取得 who 文字的顏色（如果已設定）。
+                        ## Take the color of the who text from the Character, if set.
                         if "color" in h.who_args:
                             text_color h.who_args["color"]
 
@@ -916,10 +898,10 @@ screen history():
                     substitute False
 
         if not _history_list:
-            label _("對話歷史記錄為空。")
+            label _("The dialogue history is empty.")
 
 
-## 這決定了允許在歷史螢幕上顯示哪些標籤。
+## This determines what tags are allowed to be displayed on the history screen.
 
 define gui.history_allow_tags = { "alt", "noalt", "rt", "rb", "art" }
 
@@ -963,10 +945,9 @@ style history_label_text:
     xalign 0.5
 
 
-## 幫助畫面 ########################################################################
-##
-## 提供有關按鍵和滑鼠綁定資訊的畫面。 它使用其他畫面 (keyboard_help, mouse_help,
-## and gamepad_help) 來顯示實際幫助。
+## Help screen
+## A screen that gives information about key and mouse bindings. It uses other screens
+## (keyboard_help, mouse_help, and gamepad_help) to display the actual help.
 
 screen help():
 
@@ -974,7 +955,7 @@ screen help():
 
     default device = "keyboard"
 
-    use game_menu(_("説明"), scroll="viewport"):
+    use game_menu(_("Help"), scroll="viewport"):
 
         style_prefix "help"
 
@@ -983,11 +964,11 @@ screen help():
 
             hbox:
 
-                textbutton _("鍵盤") action SetScreenVariable("device", "keyboard")
-                textbutton _("滑鼠") action SetScreenVariable("device", "mouse")
+                textbutton _("Keyboard") action SetScreenVariable("device", "keyboard")
+                textbutton _("Mouse") action SetScreenVariable("device", "mouse")
 
                 if GamepadExists():
-                    textbutton _("遊戲手柄") action SetScreenVariable("device", "gamepad")
+                    textbutton _("Gamepad") action SetScreenVariable("device", "gamepad")
 
             if device == "keyboard":
                 use keyboard_help
@@ -1000,104 +981,104 @@ screen help():
 screen keyboard_help():
 
     hbox:
-        label _("回車")
-        text _("推進對話並啟動介面。")
+        label _("Enter")
+        text _("Advances dialogue and activates the interface.")
 
     hbox:
-        label _("空格")
-        text _("無需選擇即可推進對話。")
+        label _("Space")
+        text _("Advances dialogue without selecting choices.")
 
     hbox:
-        label _("方向鍵")
-        text _("導覽介面。")
+        label _("Arrow Keys")
+        text _("Navigate the interface.")
 
     hbox:
-        label _("結束鍵")
-        text _("存取遊戲選單。")
+        label _("Escape")
+        text _("Accesses the game menu.")
 
     hbox:
-        label _("控制鍵")
-        text _("按住時跳過對話。")
+        label _("Ctrl")
+        text _("Skips dialogue while held down.")
 
     hbox:
-        label _("製表鍵")
-        text _("保持對話跳過。")
+        label _("Tab")
+        text _("Toggles dialogue skipping.")
 
     hbox:
-        label _("上翻頁鍵")
-        text _("回滾到之前的對話。")
+        label _("Page Up")
+        text _("Rolls back to earlier dialogue.")
 
     hbox:
-        label _("下翻頁鍵")
-        text _("前進到稍後的對話。")
+        label _("Page Down")
+        text _("Rolls forward to later dialogue.")
 
     hbox:
         label "H"
-        text _("隱藏使用者介面。")
+        text _("Hides the user interface.")
 
     hbox:
         label "S"
-        text _("截取螢幕截圖。")
+        text _("Takes a screenshot.")
 
     hbox:
         label "V"
-        text _("切換輔助 {a=https://www.renpy.org/l/voicing} Self-Vocing {/a}.")
+        text _("Toggles assistive {a=https://www.renpy.org/l/voicing}self-voicing{/a}.")
 
     hbox:
         label "Shift+A"
-        text _("打開輔助功能選單")
+        text _("Opens the accessibility menu.")
 
 
 screen mouse_help():
 
     hbox:
-        label _("左鍵")
-        text _("推進對話並啟動介面。")
+        label _("Left Click")
+        text _("Advances dialogue and activates the interface.")
 
     hbox:
-        label _("中鍵")
-        text _("隱藏使用者介面。")
+        label _("Middle Click")
+        text _("Hides the user interface.")
 
     hbox:
-        label _("右鍵")
-        text _("存取遊戲選單。")
+        label _("Right Click")
+        text _("Accesses the game menu.")
 
     hbox:
-        label _("滑鼠滾輪向上")
-        text _("回滾到之前的對話。")
+        label _("Mouse Wheel Up")
+        text _("Rolls back to earlier dialogue.")
 
     hbox:
-        label _("滑鼠滾輪向下")
-        text _("前進到稍後的對話。")
+        label _("Mouse Wheel Down")
+        text _("Rolls forward to later dialogue.")
 
 
 screen gamepad_help():
 
     hbox:
-        label _("右扳機鍵 \nA/ 底鍵")
-        text _("推進對話並啟動介面。")
+        label _("Right Trigger\nA / Bottom Button")
+        text _("Advances dialogue and activates the interface.")
 
     hbox:
-        label _("左扳機 \n 左肩鍵")
-        text _("回滾到之前的對話。")
+        label _("Left Trigger\nLeft Shoulder")
+        text _("Rolls back to earlier dialogue.")
 
     hbox:
-        label _("右肩鍵")
-        text _("前進到稍後的對話。")
+        label _("Right Shoulder")
+        text _("Rolls forward to later dialogue.")
 
     hbox:
-        label _("十字鍵，搖桿")
-        text _("導覽介面。")
+        label _("D-Pad, Sticks")
+        text _("Navigate the interface.")
 
     hbox:
-        label _("開始，指南，B/右鍵")
-        text _("存取遊戲選單。")
+        label _("Start, Guide, B / Right Button")
+        text _("Accesses the game menu.")
 
     hbox:
-        label _("Y/頂鍵")
-        text _("隱藏使用者介面。")
+        label _("Y / Top Button")
+        text _("Hides the user interface.")
 
-    textbutton _("矯正") action GamepadCalibrate()
+    textbutton _("Calibrate") action GamepadCalibrate()
 
 
 style help_button is gui_button
@@ -1124,20 +1105,17 @@ style help_label_text:
 
 
 
-################################################################################
-## 附加畫面
-################################################################################
+## Additional screens
 
 
-## 確認畫面 ########################################################################
-##
-## 當 Ren'Py 想問玩家是或否問題時，會呼叫確認畫面。
-##
+## Confirm screen
+## The confirm screen is called when Ren'Py wants to ask the player a yes or no
+## question.
 ## https://www.renpy.org/doc/html/screen_special.html#confirm
 
 screen confirm(message, yes_action, no_action):
 
-    ## 確保顯示此畫面時其他畫面不會收到輸入。
+    ## Ensure other screens do not get input while this screen is displayed.
     modal True
 
     zorder 200
@@ -1161,10 +1139,10 @@ screen confirm(message, yes_action, no_action):
                 xalign 0.5
                 spacing 150
 
-                textbutton _("是") action yes_action
-                textbutton _("否") action no_action
+                textbutton _("Yes") action yes_action
+                textbutton _("No") action no_action
 
-    ## 右鍵點選並結束回答 "no".
+    ## Right-click and escape answer "no".
     key "game_menu" action no_action
 
 
@@ -1191,10 +1169,8 @@ style confirm_button_text:
     properties gui.text_properties("confirm_button")
 
 
-## 快進提示畫面 ######################################################################
-##
-## 顯示 skip_indicator 畫面以指示快進正在進行中。
-##
+## Skip indicator screen
+## The skip_indicator screen is displayed to indicate that skipping is in progress.
 ## https://www.renpy.org/doc/html/screen_special.html#skip-indicator
 
 screen skip_indicator():
@@ -1207,14 +1183,14 @@ screen skip_indicator():
         hbox:
             spacing 9
 
-            text _("快進中")
+            text _("Skipping")
 
             text "▸" at delayed_blink(0.0, 1.0) style "skip_triangle"
             text "▸" at delayed_blink(0.2, 1.0) style "skip_triangle"
             text "▸" at delayed_blink(0.4, 1.0) style "skip_triangle"
 
 
-## 此變換用於使箭頭依序閃爍。
+## This transform is used to blink the arrows one after another.
 transform delayed_blink(delay, cycle):
     alpha .5
 
@@ -1241,14 +1217,14 @@ style skip_text:
     size gui.notify_text_size
 
 style skip_triangle:
-    ## 我們必須使用帶有黑色右指小三角形字形的字型。
+    ## We have to use a font that has the BLACK RIGHT-POINTING SMALL TRIANGLE glyph in
+    ## it.
     font "DejaVuSans.ttf"
 
 
-## 提醒畫面 ########################################################################
-##
-## 通知畫面用於向玩家顯示訊息。 （例如，當遊戲快速儲存或截取螢幕截圖時。）
-##
+## Notify screen
+## The notify screen is used to show the player a message. (For example, when the game
+## is quicksaved or a screenshot has been taken.)
 ## https://www.renpy.org/doc/html/screen_special.html#notify-screen
 
 screen notify(message):
@@ -1283,10 +1259,8 @@ style notify_text:
     properties gui.text_properties("notify")
 
 
-## NVL 畫面 ######################################################################
-##
-## 此畫面用於 NVL 模式對話和選單。
-##
+## NVL screen
+## This screen is used for NVL-mode dialogue and menus.
 ## https://www.renpy.org/doc/html/screen_special.html#nvl
 
 
@@ -1298,7 +1272,7 @@ screen nvl(dialogue, items=None):
         has vbox:
             spacing gui.nvl_spacing
 
-        ## 在 vpgrid 或 vbox 中顯示對話。
+        ## Displays dialogue in either a vpgrid or the vbox.
         if gui.nvl_height:
 
             vpgrid:
@@ -1311,8 +1285,8 @@ screen nvl(dialogue, items=None):
 
             use nvl_dialogue(dialogue)
 
-        ## 顯示選單（如果給定）。如果 config.narrator_menu 設定為 True，則選單可
-        ## 能無法正確顯示。
+        ## Displays the menu, if given. The menu may be displayed incorrectly if
+        ## config.narrator_menu is set to True.
         for i in items:
 
             textbutton i.caption:
@@ -1341,7 +1315,7 @@ screen nvl_dialogue(dialogue):
                     id d.what_id
 
 
-## 這控制可以一次顯示的 NVL 模式條目的最大數量。
+## This controls the maximum number of NVL-mode entries that can be displayed at once.
 define config.nvl_list_length = gui.nvl_list_length
 
 style nvl_window is default
@@ -1400,12 +1374,11 @@ style nvl_button_text:
     properties gui.text_properties("nvl_button")
 
 
-## 氣泡畫面 ########################################################################
-##
-## 氣泡螢幕用於在使用對話氣泡時向玩家顯示對話。氣泡螢幕採用與 say 螢幕相同的
-## 參數，必須建立一個 id 為 "what" 的可顯示內容，並且可以建立可顯示內容帶有
-## "namebox", "who", 和 "window" ID。
-##
+## Bubble screen
+## The bubble screen is used to display dialogue to the player when using speech
+## bubbles. The bubble screen takes the same parameters as the say screen, must create a
+## displayable with the id of "what", and can create displayables with the "namebox",
+## "who", and "window" ids.
 ## https://www.renpy.org/doc/html/bubble.html#bubble-screen
 
 screen bubble(who, what):
@@ -1493,16 +1466,14 @@ define bubble.expand_area = {
 
 
 
-################################################################################
-## 行動裝置變體
-################################################################################
+## Mobile Variants
 
 style pref_vbox:
     variant "medium"
     xsize 675
 
-## 由於可能不存在滑鼠，我們將快捷選單替換為使用更少、更大、更容易觸控的按鈕的版
-## 本。
+## Since a mouse may not be present, we replace the quick menu with a version that uses
+## fewer and bigger buttons that are easier to touch.
 screen quick_menu():
     variant "touch"
 
@@ -1514,10 +1485,10 @@ screen quick_menu():
             style "quick_menu"
             style_prefix "quick"
 
-            textbutton _("返回") action Rollback()
-            textbutton _("略過") action Skip() alternate Skip(fast=True, confirm=True)
-            textbutton _("自動") action Preference("auto-forward", "toggle")
-            textbutton _("選單") action ShowMenu()
+            textbutton _("Back") action Rollback()
+            textbutton _("Skip") action Skip() alternate Skip(fast=True, confirm=True)
+            textbutton _("Auto") action Preference("auto-forward", "toggle")
+            textbutton _("Menu") action ShowMenu()
 
 
 style window:
@@ -1554,7 +1525,7 @@ style game_menu_content_frame:
 
 style game_menu_viewport:
     variant "small"
-    xsize 1305
+    xsize (config.screen_width - 630)
 
 style pref_vbox:
     variant "small"
@@ -1604,7 +1575,7 @@ style slider_slider:
     variant "small"
     xsize 900
 
-# 觸控版也將快捷列限制在對話框下方的獨立區域。
+# Keep the touch quick menu in a separate area below the dialogue panel.
 style quick_button:
     variant "touch"
     padding (30, 10, 30, 10)

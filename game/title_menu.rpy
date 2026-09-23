@@ -1,5 +1,5 @@
-## 主選單：暖棕、香檳金與奶油白。背景原圖維持 gui.main_menu_background。
-## 所有尺寸使用遊戲的 1448 × 1086 虛擬座標，由 Ren'Py 等比縮放。
+## Main menu in warm brown, champagne gold, and cream over gui.main_menu_background.
+## Sizes use the game's 1448 x 1086 virtual coordinates, scaled by Ren'Py.
 
 transform title_menu_enter(delay=0.0):
     alpha 0.0
@@ -20,7 +20,7 @@ screen title_menu_item(caption, subtitle, target, primary=False):
         style ("title_primary_button" if primary else "title_option_button")
         action target
         at title_menu_focus
-        # 朗讀只使用中文選項，裝飾性英文不重複朗讀。
+        # Read the caption once; omit the decorative subtitle from self-voicing.
         alt caption
 
         fixed:
@@ -43,7 +43,7 @@ screen title_menu_item(caption, subtitle, target, primary=False):
 
 screen title_menu():
 
-    # 向右漸透明的獨立覆蓋層，確保文字可讀且不改動背景圖。
+    # A separate overlay fades to the right to keep the menu text readable.
     add "gui/title_menu/shade.svg"
 
     vbox:
@@ -64,19 +64,19 @@ screen title_menu():
         hbox:
             spacing 12
             add Solid("#dbc09a") xsize 44 ysize 2 yalign 0.5
-            text "心動，從這一刻開始。" style "title_tagline"
+            text "Your story begins with a spark." style "title_tagline"
 
         null height 54
 
-        use title_menu_item(_("開始遊戲"), "NEW STORY", Start(), primary=True)
+        use title_menu_item(_("Start Game"), "NEW STORY", Start(), primary=True)
 
         null height 14
 
-        use title_menu_item(_("讀取存檔"), "LOAD GAME", ShowMenu("load"))
+        use title_menu_item(_("Load Game"), "LOAD GAME", ShowMenu("load"))
 
         null height 14
 
-        use title_menu_item(_("遊戲設定"), "PREFERENCES", ShowMenu("preferences"))
+        use title_menu_item(_("Preferences"), "PREFERENCES", ShowMenu("preferences"))
 
         null height 30
 
@@ -87,17 +87,17 @@ screen title_menu():
         hbox:
             spacing 8
 
-            textbutton _("關於"):
+            textbutton _("About"):
                 style "title_utility_button"
                 action ShowMenu("about")
 
             if renpy.variant("pc") or (renpy.variant("web") and not renpy.variant("mobile")):
-                textbutton _("說明"):
+                textbutton _("Help"):
                     style "title_utility_button"
                     action ShowMenu("help")
 
             if renpy.variant("pc"):
-                textbutton _("離開"):
+                textbutton _("Quit"):
                     style "title_utility_button"
                     action Quit(confirm=True)
 
@@ -147,10 +147,10 @@ style title_primary_button is title_option_button:
 
 style title_option_text is empty:
     font gui.interface_text_font
-    size 28
+    size 26
     color "#f3e7d8"
     hover_color "#ffffff"
-    kerning 2.0
+    kerning 0.0
 
 style title_primary_text is title_option_text:
     color "#503629"
@@ -200,7 +200,7 @@ style title_footer is empty:
     kerning 1.6
     color "#c5ad94"
 
-## 觸控裝置保留較大的主要按鈕，並放大輔助選項的點擊區域。
+## Enlarge utility hit areas on touch devices while keeping the main buttons large.
 style title_utility_button:
     variant "touch"
     ysize 72

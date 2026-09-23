@@ -1,172 +1,173 @@
-﻿################################################################################
-## 初始化
-################################################################################
+## Initialization
 
-## init offset 語句導致此文件中的初始化語句在任何其他文件中的 init 語句之前執
-## 行。
+## The init offset statement causes the initialization statements in this file to run
+## before init statements in any other file.
 init offset = -2
 
-## 呼叫 gui.init 將樣式重設為合理的預設值，並設定遊戲的寬度和高度
+## Calling gui.init resets the styles to sensible default values, and sets the width and
+## height of the game.
 init python:
     gui.init(1448, 1086)
 
-## 啟用螢幕或變換中無效或不穩定屬性的檢查
+## Enable checks for invalid or unstable properties in screens or transforms
 define config.check_conflicting_properties = True
 
 
-################################################################################
-## GUI 設定變數
-################################################################################
+## GUI Configuration Variables
 
 
-## 顔色 ##########################################################################
-##
-## 介面中文字的顏色
+## Colors
+## The colors of text in the interface.
 
-## 整個介面中使用的強調色，用於標記和突出顯示文字
+## An accent color used throughout the interface to label and highlight text.
 define gui.accent_color = '#0066cc'
 
-## 當文字按鈕既未被選取也未被懸停時所使用的顏色
+## The color used for a text button when it is neither selected nor hovered.
 define gui.idle_color = '#888888'
 
-## 小顏色適用於小文字，需要更亮/更暗才能達到與普通文字相同的效果
+## The small color is used for small text, which needs to be brighter/darker to achieve
+## the same effect.
 define gui.idle_small_color = '#aaaaaa'
 
-## 用於懸停的按鈕和欄的顏色
+## The color that is used for buttons and bars that are hovered.
 define gui.hover_color = '#66a3e0'
 
-## 當文字按鈕被選取但未獲得焦點時所使用的顏色。如果按鈕是目前畫面或首選項值，則
-## 按鈕將被選取
+## The color used for a text button when it is selected but not focused. A button is
+## selected if it is the current screen or preference value.
 define gui.selected_color = '#ffffff'
 
-## 無法選擇文字按鈕時使用的顏色
+## The color used for a text button when it cannot be selected.
 define gui.insensitive_color = '#8888887f'
 
-## 顏色用於未填充的條形部分。這些顏色不直接使用，而是在重新生成條形影像檔案時使
-## 用
+## Colors used for the portions of bars that are not filled in. These are not used
+## directly, but are used when re-generating bar image files.
 define gui.muted_color = '#002851'
 define gui.hover_muted_color = '#003d7a'
 
-## 用於對話和選單選擇文字的顏色
+## The colors used for dialogue and menu choice text.
 define gui.text_color = '#ffffff'
 define gui.interface_text_color = '#ffffff'
 
 
-## 字形和字形大小 #####################################################################
+## Fonts and Font Sizes
 
-## 用於遊戲內文字的字形
+## The font used for in-game text.
 define gui.text_font = "SourceHanSansLite.ttf"
 
-## 用於角色名稱的字形
+## The font used for character names.
 define gui.name_text_font = "SourceHanSansLite.ttf"
 
-## 用於遊戲外文字的字形
+## The font used for out-of-game text.
 define gui.interface_text_font = "SourceHanSansLite.ttf"
 
-## 正常對話文字的大小
+## The size of normal dialogue text.
 define gui.text_size = 33
 
-## 角色名稱的大小
+## The size of character names.
 define gui.name_text_size = 30
 
-## 遊戲使用者介面中的文字的大小
+## The size of text in the game's user interface.
 define gui.interface_text_size = 33
 
-## 遊戲使用者介面中標籤的大小
+## The size of labels in the game's user interface.
 define gui.label_text_size = 36
 
-## 通知螢幕上的文字大小
+## The size of text on the notify screen.
 define gui.notify_text_size = 24
 
-## 遊戲標題的大小
+## The size of the game's title.
 define gui.title_text_size = 75
 
 
-## 主選單和遊戲選單 ####################################################################
+## Main and Game Menus
 
-## 用於主選單和遊戲選單的影像
+## The images used for the main and game menus.
 define gui.main_menu_background = "gui/main_menu.png"
 define gui.game_menu_background = "gui/game_menu.png"
 
 
-## 對話 ##########################################################################
-##
-## 這些變數控制對話如何一次一行地顯示在螢幕上
+## Dialogue
+## These variables control how dialogue is displayed on the screen one line at a time.
 
-## 包含對話的文字框的高度
+## The height of the textbox containing dialogue.
 define gui.textbox_height = 278
 
-## 文字框在螢幕上垂直的位置。0.0 是頂端，0.5 是中心，1.0 是底端
+## The placement of the textbox vertically on the screen. 0.0 is the top, 0.5 is center,
+## and 1.0 is the bottom.
 define gui.textbox_yalign = 1.0
 
 
-## 對話角色的名字相對於文字框的位置。這些可以是從左側或頂端開始的整數像素，也可
-## 以是到中心的 0.5 個像素
+## The placement of the speaking character's name, relative to the textbox. These can be
+## a whole number of pixels from the left or top, or 0.5 to center.
 define gui.name_xpos = 360
 define gui.name_ypos = 0
 
-## 角色名稱的水平對齊方式。左對齊可以為 0.0，居中對齊可以為 0.5，右對齊可以為
-## 1.0
+## The horizontal alignment of the character's name. This can be 0.0 for left-aligned,
+## 0.5 for centered, and 1.0 for right-aligned.
 define gui.name_xalign = 0.0
 
-## 包含角色名稱的框的寬度、高度和邊框，或無以自動調整其大小
+## The width, height, and borders of the box containing the character's name, or None to
+## automatically size it.
 define gui.namebox_width = None
 define gui.namebox_height = None
 
-## 包含角色名稱的框的邊框，按左、上、右、下順序排列
+## The borders of the box containing the character's name, in left, top, right, bottom
+## order.
 define gui.namebox_borders = Borders(5, 5, 5, 5)
 
-## 如果為 True ，名稱框的背景將平鋪，如果為 False ，則名稱框的背景將縮放
+## If True, the background of the namebox will be tiled, if False, the background of the
+## namebox will be scaled.
 define gui.namebox_tile = False
 
 
-## 對話相對於文字框的位置。這些可以是相對於文字方塊左側或頂端的整數像素，或相對
-## 於中心的 0.5 個像素
+## The placement of dialogue relative to the textbox. These can be a whole number of
+## pixels relative to the left or top side of the textbox, or 0.5 to center.
 define gui.dialogue_xpos = 92
 define gui.dialogue_ypos = 75
 
-## 對話文字的最大寬度，以像素為單位
+## The maximum width of dialogue text, in pixels.
 define gui.dialogue_width = 1264
 
-## 對話文字的水平對齊方式。左對齊可以為 0.0，居中對齊可以為 0.5，右對齊可以為
-## 1.0
+## The horizontal alignment of the dialogue text. This can be 0.0 for left-aligned, 0.5
+## for centered, and 1.0 for right-aligned.
 define gui.dialogue_text_xalign = 0.0
 
 
-## 按鈕 ##########################################################################
-##
-## 這些變數與 gui/button 中的影像檔案一起控制按鈕顯示方式的各個方面
+## Buttons
+## These variables, along with the image files in gui/button, control aspects of how
+## buttons are displayed.
 
-## 按鈕的寬度和高度，以像素為單位。如果沒有，Ren'Py 會計算其尺寸
+## The width and height of a button, in pixels. If None, Ren'Py computes a size.
 define gui.button_width = None
 define gui.button_height = None
 
-## 按鈕兩側的邊框，依左、上、右、下順序排列
+## The borders on each side of the button, in left, top, right, bottom order.
 define gui.button_borders = Borders(6, 6, 6, 6)
 
-## 如果為 True ，背景影像將平鋪。如果為 False ，背景影像將線性縮放
+## If True, the background image will be tiled. If False, the background image will be
+## linearly scaled.
 define gui.button_tile = False
 
-## 按鈕使用的字型
+## The font used by the button.
 define gui.button_text_font = gui.interface_text_font
 
-## 按鈕使用的文字大小
+## The size of the text used by the button.
 define gui.button_text_size = gui.interface_text_size
 
-## 各種狀態下按鈕文字的顏色
+## The color of button text in various states.
 define gui.button_text_idle_color = gui.idle_color
 define gui.button_text_hover_color = gui.hover_color
 define gui.button_text_selected_color = gui.selected_color
 define gui.button_text_insensitive_color = gui.insensitive_color
 
-## 按鈕文字的水平對齊方式。（0.0 為左，0.5 為中，1.0 為右）
+## The horizontal alignment of the button text. (0.0 is left, 0.5 is center, 1.0 is
+## right).
 define gui.button_text_xalign = 0.0
 
 
-## 這些變數會覆寫不同類型按鈕的設定。請參閱 gui 文件以了解可用按鈕的類型以及每個
-## 按鈕的用途
-##
-## 預設介面使用這些自訂設定：
+## These variables override settings for different kinds of buttons. Please see the gui
+## documentation for the kinds of buttons available, and what each is used for.
+## These customizations are used by the default interface:
 
 define gui.radio_button_borders = Borders(27, 6, 6, 6)
 
@@ -181,15 +182,15 @@ define gui.quick_button_text_size = 21
 define gui.quick_button_text_idle_color = gui.idle_small_color
 define gui.quick_button_text_selected_color = gui.accent_color
 
-## 您也可以透過新增正確命名的變數來新增自己的自訂設定。例如，您可以取消註解以下
-## 行以設定導覽按鈕的寬度
+## You can also add your own customizations, by adding properly-named variables. For
+## example, you can uncomment the following line to set the width of a navigation
+## button.
 
 # define gui.navigation_button_width = 250
 
 
-## 選項按鈕 ########################################################################
-##
-## 選擇按鈕用於遊戲內選單
+## Choice Buttons
+## Choice buttons are used in the in-game menus.
 
 define gui.choice_button_width = 1185
 define gui.choice_button_height = None
@@ -203,12 +204,12 @@ define gui.choice_button_text_hover_color = "#ffffff"
 define gui.choice_button_text_insensitive_color = '#8888887f'
 
 
-## 存檔槽按鈕 #######################################################################
-##
-## 存檔槽按鈕是一種特殊類型的按鈕。它包含縮圖和描述儲存槽內容的文字。與其他類型
-## 的按鈕一樣，儲存槽使用 gui/button 中的影像檔案
+## File Slot Buttons
+## A file slot button is a special kind of button. It contains a thumbnail image, and
+## text describing the contents of the save slot. A save slot uses image files in
+## gui/button, like the other kinds of buttons.
 
-## 儲存槽按鈕
+## The save slot button.
 define gui.slot_button_width = 414
 define gui.slot_button_height = 309
 define gui.slot_button_borders = Borders(15, 15, 15, 15)
@@ -218,92 +219,93 @@ define gui.slot_button_text_idle_color = gui.idle_small_color
 define gui.slot_button_text_selected_idle_color = gui.selected_color
 define gui.slot_button_text_selected_hover_color = gui.hover_color
 
-## 儲存槽使用的縮圖的寬度和高度
+## The width and height of thumbnails used by the save slots.
 define config.thumbnail_width = 384
 define config.thumbnail_height = 216
 
-## 儲存槽網格中的列數和行數
+## The number of columns and rows in the grid of save slots.
 define gui.file_slot_cols = 3
 define gui.file_slot_rows = 2
 
 
-## 位置和間距 #######################################################################
-##
-## 這些變數控制各種使用者介面元素的位置和間距
+## Positioning and Spacing
+## These variables control the positioning and spacing of various user interface
+## elements.
 
-## 導覽按鈕左側一般相對於螢幕左側的位置
+## The position of the left side of the navigation buttons, relative to the left side of
+## the screen.
 define gui.navigation_xpos = 60
 
-## 跳過指示器的垂直位置
+## The vertical position of the skip indicator.
 define gui.skip_ypos = 15
 
-## 通知畫面的垂直位置
+## The vertical position of the notify screen.
 define gui.notify_ypos = 68
 
-## 選單選項之間的間距
+## The spacing between menu choices.
 define gui.choice_spacing = 33
 
-## 主選單和遊戲選單導覽部分中的按鈕
+## Buttons in the navigation section of the main and game menus.
 define gui.navigation_spacing = 6
 
-## 控制首選項之間的間距
+## Controls the amount of spacing between preferences.
 define gui.pref_spacing = 15
 
-## 控制首選項按鈕之間的間距
+## Controls the amount of spacing between preference buttons.
 define gui.pref_button_spacing = 0
 
-## 存檔頁面按鈕之間的間距
+## The spacing between file page buttons.
 define gui.page_spacing = 0
 
-## 存檔槽之間的間距
+## The spacing between file slots.
 define gui.slot_spacing = 15
 
-## 主選單文字的位置
+## The position of the main menu text.
 define gui.main_menu_text_xalign = 1.0
 
 
-## 框架 ##########################################################################
-##
-## 當不存在覆蓋層或視窗時，這些變數控制可以包含使用者介面元件的框架的外觀
+## Frames
+## These variables control the look of frames that can contain user interface components
+## when an overlay or window is not present.
 
-## 通用框架
+## Generic frames.
 define gui.frame_borders = Borders(6, 6, 6, 6)
 
-## 用作確認螢幕一部分的框架
+## The frame that is used as part of the confirm screen.
 define gui.confirm_frame_borders = Borders(60, 60, 60, 60)
 
-## 用作跳過螢幕一部分的框架
+## The frame that is used as part of the skip screen.
 define gui.skip_frame_borders = Borders(24, 8, 75, 8)
 
-## 用作通知螢幕一部分的框架
+## The frame that is used as part of the notify screen.
 define gui.notify_frame_borders = Borders(24, 8, 60, 8)
 
-## 應該平鋪框架背景嗎？
+## Should frame backgrounds be tiled?
 define gui.frame_tile = False
 
 
-## 條、捲軸和滑塊 #####################################################################
-##
-## 這些控制條、捲軸和滑塊的外觀和大小
-##
-## 預設 GUI 僅使用滑塊和垂直捲軸。所有其他捲軸僅在建立者編寫的螢幕中使用
+## Bars, Scrollbars, and Sliders
+## These control the look and size of bars, scrollbars, and sliders.
+## The default GUI only uses sliders and vertical scrollbars. All of the other bars are
+## only used in creator-written screens.
 
-## 水平條、捲軸和滑塊的高度。垂直條、捲軸和滑塊的寬度
+## The height of horizontal bars, scrollbars, and sliders. The width of vertical bars,
+## scrollbars, and sliders.
 define gui.bar_size = 38
 define gui.scrollbar_size = 18
 define gui.slider_size = 38
 
-## 如果需要條圖平鋪，則為 True。如果需要條圖線性縮放，則為 False
+## True if bar images should be tiled. False if they should be linearly scaled.
 define gui.bar_tile = False
 define gui.scrollbar_tile = False
 define gui.slider_tile = False
 
-## 水平邊框
+## Horizontal borders.
 define gui.bar_borders = Borders(6, 6, 6, 6)
 define gui.scrollbar_borders = Borders(6, 6, 6, 6)
 define gui.slider_borders = Borders(6, 6, 6, 6)
 
-## 垂直邊框
+## Vertical borders.
 define gui.vbar_borders = Borders(6, 6, 6, 6)
 define gui.vscrollbar_borders = Borders(6, 6, 6, 6)
 define gui.vslider_borders = Borders(6, 6, 6, 6)
@@ -313,99 +315,102 @@ define gui.vslider_borders = Borders(6, 6, 6, 6)
 define gui.unscrollable = "hide"
 
 
-## 歷史 ##########################################################################
-##
-## 歷史畫面顯示玩家已經閱讀過的對話
+## History
+## The history screen displays dialogue that the player has already dismissed.
 
-## Ren'Py 將保留的對話歷史記錄區塊的數量
+## The number of blocks of dialogue history Ren'Py will keep.
 define config.history_length = 250
 
-## 歷史畫面條目的高度，或設為 None 以犧牲效能為代價使高度可變
+## The height of a history screen entry, or None to make the height variable at the cost
+## of performance.
 define gui.history_height = 210
 
-## 在歷史畫面條目之間新增的額外空間。
+## Additional space to add between history screen entries.
 define gui.history_spacing = 0
 
-## 給予對話角色名稱的標籤的位置、寬度和對齊方式
+## The position, width, and alignment of the label giving the name of the speaking
+## character.
 define gui.history_name_xpos = 233
 define gui.history_name_ypos = 0
 define gui.history_name_width = 233
 define gui.history_name_xalign = 1.0
 
-## 對話文字的位置、寬度和對齊方式
+## The position, width, and alignment of the dialogue text.
 define gui.history_text_xpos = 255
 define gui.history_text_ypos = 3
 define gui.history_text_width = 1110
 define gui.history_text_xalign = 0.0
 
 
-## NVL-模式 ######################################################################
-##
-## NVL 模式畫面顯示 NVL 模式角色所說的對話
+## NVL-Mode
+## The NVL-mode screen displays the dialogue spoken by NVL-mode characters.
 
-## NVL 模式背景視窗的背景邊框
+## The borders of the background of the NVL-mode background window.
 define gui.nvl_borders = Borders(0, 15, 0, 30)
 
-## Ren'Py 將顯示的 NVL 模式條目的最大數量。當要顯示的條目多於此時，最舊的條目將
-## 被刪除。
+## The maximum number of NVL-mode entries Ren'Py will display. When more entries than
+## this are to be show, the oldest entry will be removed.
 define gui.nvl_list_length = 6
 
-## NVL 模式條目的高度。將其設為 None 以使條目動態調整高度
+## The height of an NVL-mode entry. Set this to None to have the entries dynamically
+## adjust height.
 define gui.nvl_height = 173
 
-## 當 gui.nvl_height 為 None 時 NVL 模式條目之間的間距，以及 NVL 模式條目和選單
-## 之間的間距
+## The spacing between NVL-mode entries when gui.nvl_height is None, and between NVL-
+## mode entries and an NVL-mode menu.
 define gui.nvl_spacing = 15
 
-## 給予對話角色名稱的標籤的位置、寬度和對齊方式
+## The position, width, and alignment of the label giving the name of the speaking
+## character.
 define gui.nvl_name_xpos = 645
 define gui.nvl_name_ypos = 0
 define gui.nvl_name_width = 225
 define gui.nvl_name_xalign = 1.0
 
-## 對話文字的位置、寬度和對齊方式
+## The position, width, and alignment of the dialogue text.
 define gui.nvl_text_xpos = 675
 define gui.nvl_text_ypos = 12
 define gui.nvl_text_width = 885
 define gui.nvl_text_xalign = 0.0
 
-## nvl_thought 文字的位置、寬度和對齊方式（由 nvl_narrator 字元表示的文字）
+## The position, width, and alignment of nvl_thought text (the text said by the
+## nvl_narrator character.)
 define gui.nvl_thought_xpos = 360
 define gui.nvl_thought_ypos = 0
 define gui.nvl_thought_width = 1170
 define gui.nvl_thought_xalign = 0.0
 
-## nvl menu_buttons 的位置
+## The position of nvl menu_buttons.
 define gui.nvl_button_xpos = 675
 define gui.nvl_button_xalign = 0.0
 
 
-## 在地化 #########################################################################
+## Localization
 
-## 這控制允許換行的位置。預設值適用於大多數語言。可用值的清單可以在 https://
-## www.renpy.org/doc/html/style_properties.html#style-property-language 中找到財
-## 產語言
+## This controls where a line break is permitted. The default is suitable for most
+## languages. A list of available values can be found at
+## https://www.renpy.org/doc/html/style_properties.html#style-property-language
 
 define gui.language = "unicode"
 
 
-################################################################################
-## 行動裝置
-################################################################################
+## Mobile devices
 
 init python:
 
-    ## 這增加了快捷按鈕的大小，使它們在平板電腦和手機上更容易觸控
+    ## This increases the size of the quick buttons to make them easier to touch on
+    ## tablets and phones.
     @gui.variant
     def touch():
 
         gui.quick_button_borders = Borders(60, 21, 60, 0)
 
-    ## 這會改變各種 GUI 元素的大小和間距，以確保它們在手機上輕鬆可見
+    ## This changes the size and spacing of various GUI elements to ensure they are
+    ## easily visible on phones.
     @gui.variant
     def small():
 
-        ## 字形大小
+        ## Font sizes.
         gui.text_size = 45
         gui.name_text_size = 54
         gui.notify_text_size = 38
@@ -413,13 +418,13 @@ init python:
         gui.button_text_size = 45
         gui.label_text_size = 51
 
-        ## 調整文字框的位置
+        ## Adjust the location of the textbox.
         gui.textbox_height = 360
         gui.name_xpos = 120
         gui.dialogue_xpos = 92
         gui.dialogue_width = 1264
 
-        ## 改變各種東西的大小和間距。
+        ## Change the size and spacing of various things.
         gui.slider_size = 54
 
         gui.choice_button_width = 1860
@@ -433,11 +438,11 @@ init python:
 
         gui.quick_button_text_size = 30
 
-        ## 檔案按鈕配置
+        ## File button layout.
         gui.file_slot_cols = 2
         gui.file_slot_rows = 2
 
-        ## NVL 模式
+        ## NVL-mode.
         gui.nvl_height = 255
 
         gui.nvl_name_width = 458

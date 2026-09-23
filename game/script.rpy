@@ -1,9 +1,9 @@
-﻿# 遊戲腳本位於此檔案。
+# Game script.
 
-# 宣告該遊戲使用的角色。 color 參數
-# 為角色的名稱著色。
+# Declare the characters used in this game. The who_color parameter
+# sets the color of each character name.
 
-default iname = "費哥"
+default iname = "Fei"
 default r_num = 0
 default love1 = 0
 default love2 = 0
@@ -102,15 +102,15 @@ transform fit_screen:
 # Composite restores the original bright thumbnails on hover.
 image school_map_hover = Composite(
     (640, 480),
-    (0, 0), "images/地圖/學校_02.png",
-    (211, 134), "images/地圖/學校_03.png",
-    (288, 23), "images/地圖/學校_04.png",
-    (273, 246), "images/地圖/學校_05.png",
-    (499, 174), "images/地圖/學校_06.png",
-    (38, 206), "images/地圖/學校_07.png",
-    (438, 286), "images/地圖/學校_09.png",
-    (141, 352), "images/地圖/學校_10.png",
-    (450, 49), "images/地圖/學校_11.png",
+    (0, 0), "images/maps/school_02.png",
+    (211, 134), "images/maps/school_03.png",
+    (288, 23), "images/maps/school_04.png",
+    (273, 246), "images/maps/school_05.png",
+    (499, 174), "images/maps/school_06.png",
+    (38, 206), "images/maps/school_07.png",
+    (438, 286), "images/maps/school_09.png",
+    (141, 352), "images/maps/school_10.png",
+    (450, 49), "images/maps/school_11.png",
     )
 
 screen school_map():
@@ -118,64 +118,64 @@ screen school_map():
     zorder 100
 
     imagemap:
-        ground Transform("images/地圖/學校_02.png", xysize=(config.screen_width, config.screen_height))
-        idle Transform("images/地圖/學校_02.png", xysize=(config.screen_width, config.screen_height))
+        ground Transform("images/maps/school_02.png", xysize=(config.screen_width, config.screen_height))
+        idle Transform("images/maps/school_02.png", xysize=(config.screen_width, config.screen_height))
         hover Transform("school_map_hover", xysize=(config.screen_width, config.screen_height))
         alpha False
         cache False
-        # 學校_03.png
+        # school_03.png
         hotspot (int(211 * config.screen_width / 640), int(134 * config.screen_height / 480), int(122 * config.screen_width / 640), int(92 * config.screen_height / 480)) action Return("school_03")
-        # 學校_04.png
+        # school_04.png
         hotspot (int(288 * config.screen_width / 640), int(23 * config.screen_height / 480), int(122 * config.screen_width / 640), int(92 * config.screen_height / 480)) action Return("school_04")
-        # 學校_05.png
+        # school_05.png
         hotspot (int(273 * config.screen_width / 640), int(246 * config.screen_height / 480), int(122 * config.screen_width / 640), int(92 * config.screen_height / 480)) action Return("school_05")
-        # 學校_06.png
+        # school_06.png
         hotspot (int(499 * config.screen_width / 640), int(174 * config.screen_height / 480), int(122 * config.screen_width / 640), int(92 * config.screen_height / 480)) action Return("school_06")
-        # 學校_07.png
+        # school_07.png
         hotspot (int(38 * config.screen_width / 640), int(206 * config.screen_height / 480), int(122 * config.screen_width / 640), int(92 * config.screen_height / 480)) action Return("school_07")
-        # 學校_09.png
+        # school_09.png
         hotspot (int(438 * config.screen_width / 640), int(286 * config.screen_height / 480), int(122 * config.screen_width / 640), int(92 * config.screen_height / 480)) action Return("school_09")
-        # 學校_10.png
+        # school_10.png
         hotspot (int(141 * config.screen_width / 640), int(352 * config.screen_height / 480), int(122 * config.screen_width / 640), int(92 * config.screen_height / 480)) action Return("school_10")
-        # 學校_11.png
+        # school_11.png
         hotspot (int(450 * config.screen_width / 640), int(49 * config.screen_height / 480), int(122 * config.screen_width / 640), int(92 * config.screen_height / 480)) action Return("school_11")
 
-# 遊戲從這裡開始。
+# The game starts here.
 label start:
 
 label room_scene:
 
     hide screen school_map
-    scene expression "images/房間男3_2.png" at fullscreen
+    scene expression "images/boys_room3_2.png" at fullscreen
     stop sound
     play music "audio/BGM/room.ogg" fadeout 1.0 fadein 1.0
-    play sound "audio/SE/室內/時鐘1.ogg"
+    play sound "audio/SE/indoors/clock1.ogg"
 
     show Sophia3 at fullscreen
 
-    "夢裡，一名陌生的女孩俯身看著我。"
-    s1 "起床囉。"
+    "In my dream, an unfamiliar girl leans over me."
+    s1 "Time to wake up."
     
     hide Sophia3
 
-    "睜開眼，房裡只有我一個人。那個聲音卻還留在耳邊。"
-    "...我...我叫..."
+    "When I open my eyes, I'm alone in my room. But her voice still lingers in my ears."
+    "...I... My name is..."
     
-    $ iname = renpy.input("請輸入你的名字?") or "費哥"
+    $ iname = renpy.input("What is your name?") or "Fei"
     
-    iname "起來囉，迎接殘酷而又美好的一天。"
+    iname "Time to get up and face another cruel yet beautiful day."
     
     stop music fadeout 2.0
     
-    play sound "audio/SE/室內/門5.ogg"
+    play sound "audio/SE/indoors/door5.ogg"
     
     pause 1.0
 
 label end_turn:
-    scene expression "images/地圖/學校_02.png" at fullscreen
+    scene expression "images/maps/school_02.png" at fullscreen
     stop sound
-    play music "audio/BGM/春.ogg" fadeout 1.0 fadein 1.0
-    play sound "audio/SE/其他/喀.ogg"
+    play music "audio/BGM/spring.ogg" fadeout 1.0 fadein 1.0
+    play sound "audio/SE/misc/click.ogg"
     
     window hide
     call screen school_map
@@ -184,29 +184,29 @@ label end_turn:
 label go_home:
 
     hide screen school_map
-    scene expression "images/房間男3_2.png" at fullscreen
+    scene expression "images/boys_room3_2.png" at fullscreen
     stop sound
     play music "audio/BGM/room.ogg" fadeout 1.0 fadein 1.0
-    play sound "audio/SE/室內/門5.ogg"
+    play sound "audio/SE/indoors/door5.ogg"
 
 
     menu:
-        "去Sophia那兒看看":
-            call girl_room
+        "Visit Sophia":
+            call girl_room from _call_girl_room
             jump go_home
 
-        "睡覺":
+        "Go to sleep":
             "Sleep...Zzz...Zzz..."
             
-            play sound "audio/SE/室內/時鐘1.ogg"
+            play sound "audio/SE/indoors/clock1.ogg"
             
             pause 3.0
             
-            iname "起床囉，今天又是一個新的開始。"
+            iname "Time to wake up. Today is a fresh start."
             
             stop music fadeout 2.0
             
-            play sound "audio/SE/室內/門5.ogg"
+            play sound "audio/SE/indoors/door5.ogg"
             
             pause 1.0
             
@@ -217,110 +217,110 @@ label go_home:
 label girl_room:
     scene expression "images/girl_room.png" at fullscreen
     stop sound
-    play music "audio/BGM/柔和系2.ogg" fadeout 1.0 fadein 1.0
+    play music "audio/BGM/gentle2.ogg" fadeout 1.0 fadein 1.0
 
     if 0 == love1:
-        "搬來之後，我一直沒機會向隔壁房的 Sophia 打招呼。今天終於鼓起勇氣敲了門。"
-        iname "不好意思，我是住隔壁的 [iname]。現在方便嗎？"
-        s1 "請進，門沒鎖！"
-        play sound "audio/SE/室內/門5.ogg"
+        "Ever since moving in, I haven't had a chance to say hello to Sophia next door. Today, I finally work up the courage to knock."
+        iname "Excuse me, I'm [iname], from next door. Is this a good time?"
+        s1 "Come in! It's unlocked!"
+        play sound "audio/SE/indoors/door5.ogg"
         show Sophia1 at fit_screen
 
-        s1 "你好，我是 Sophia。桌上有點亂，別介意。"
-        play sound "audio/SE/心情/思考.ogg"
-        iname "妳的聲音……好像在哪裡聽過。"
-        s1 "我們今天才第一次見面吧？"
-        iname "嗯，大概是我睡迷糊了。需要幫忙整理嗎？"
-        s1 "那幫我把這幾本書放到架子上，好嗎？"
-        "我們一邊整理，一邊聊起搬來這裡的生活。原本的拘謹漸漸消失了。"
-        s1 "謝謝你。下次過來，我泡茶請你喝。"
-        iname "好，那就說定了。"
+        s1 "Hi, I'm Sophia. Don't mind the mess on my desk."
+        play sound "audio/SE/moods/thinking.ogg"
+        iname "Your voice... I feel like I've heard it somewhere before."
+        s1 "Isn't this the first time we've met?"
+        iname "Yeah, I must still be half asleep. Need a hand tidying up?"
+        s1 "Could you put these books on the shelf for me?"
+        "As we tidy up, we chat about life here. Little by little, the awkwardness fades."
+        s1 "Thanks. Come over again sometime and I'll make you some tea."
+        iname "Sure. It's a promise."
 
         $ love1 = 1
 
     elif 1 == love1:
-        "敲門後，房裡很快傳來回應。"
-        s1 "[iname]？進來吧！"
-        play sound "audio/SE/室內/門5.ogg"
+        "A reply comes from inside almost as soon as I knock."
+        s1 "[iname]? Come on in!"
+        play sound "audio/SE/indoors/door5.ogg"
         show Sophia2 at fit_screen
 
-        s1 "上次答應你的茶，我可沒忘記。"
-        iname "我也帶了餅乾，剛好配茶。"
-        s1 "你怎麼知道我喜歡這種？"
-        iname "不知道，只是挑了我覺得最好吃的。"
-        play sound "audio/SE/音效/輕快的聲音2.ogg"
-        s1 "那看來我們滿合得來的。"
-        "她把另一只杯子推到我面前，替我留出桌邊的位置。"
-        iname "以後有空，還能來找妳聊天嗎？"
-        s1 "可以呀。記得敲門，還有……餅乾也歡迎。"
+        s1 "I haven't forgotten that tea I promised you."
+        iname "I brought some cookies to go with it."
+        s1 "How did you know I like these?"
+        iname "I didn't. I just picked the ones I like best."
+        play sound "audio/SE/effects/cheerful2.ogg"
+        s1 "Then it looks like we have a lot in common."
+        "She slides another cup toward me and makes room for me at the table."
+        iname "Can I come chat with you again when I'm free?"
+        s1 "Of course. Just remember to knock. And... cookies are always welcome."
 
         $ love1 = 2
 
     elif 2 <= love1:
-        "我敲了敲門，得到 Sophia 的回應後才走進房間。"
-        play sound "audio/SE/室內/門5.ogg"
+        "I knock and wait for Sophia's reply before stepping inside."
+        play sound "audio/SE/indoors/door5.ogg"
         $ r_num = renpy.random.randint(1, 3)
 
         if 1 == r_num:
             show Sophia1 at fit_screen
 
-            s1 "[iname]，幫我選一本今晚要看的書吧。"
-            iname "這本旅行散文怎麼樣？"
-            s1 "好啊。看到想去的地方，我就夾上書籤。"
-            iname "那下次一起研究路線。"
-            s1 "說好了，你可不能只負責選書喔。"
+            s1 "[iname], help me pick a book to read tonight."
+            iname "How about this collection of travel essays?"
+            s1 "Sounds good. I'll bookmark any places I'd like to visit."
+            iname "Then we can plan a route together next time."
+            s1 "It's a deal. But you can't leave all the planning to me!"
 
         elif 2 == r_num:
             show Sophia2 at fit_screen
 
-            s1 "今天的茶泡得比上次淡一點，你嚐嚐。"
-            iname "剛剛好。妳記得我上次說的話？"
-            s1 "當然，總不能讓客人每次都偷偷加水吧。"
-            iname "原來被妳發現了。"
-            s1 "下次直接告訴我就好，我想知道你喜歡什麼。"
+            s1 "I made the tea a little weaker this time. Try it."
+            iname "It's just right. You remembered what I said last time?"
+            s1 "Of course. I can't have my guest secretly adding water every time."
+            iname "So you noticed."
+            s1 "Just tell me next time. I want to know what you like."
 
         elif 3 == r_num:
             show Sophia3 at fit_screen
 
-            s1 "你來得正好，我整理出幾張以前旅行的照片。"
-            iname "這張夕陽很漂亮，是在哪裡拍的？"
-            s1 "海邊。那天等了好久，才等到雲散開。"
-            iname "難怪妳看起來這麼開心。"
-            s1 "下次一起去吧。這樣照片裡就不會只有我了。"
+            s1 "Perfect timing. I found some photos from my old trips."
+            iname "This sunset is beautiful. Where was it taken?"
+            s1 "At the beach. I waited ages for the clouds to clear that day."
+            iname "No wonder you look so happy."
+            s1 "Let's go together next time. Then I won't be the only one in the photos."
 
     hide Sophia1
     hide Sophia2
     hide Sophia3
-    "向 Sophia 道別後，我回到自己的房間。"
+    "After saying goodbye to Sophia, I return to my room."
     return
 
 label classroom:
-    scene expression "images/教室_0.png" at fullscreen
+    scene expression "images/classroom_0.png" at fullscreen
     stop sound
-    play music "audio/BGM/學校2.ogg" fadeout 1.0 fadein 1.0
-    play sound "audio/SE/學校/上課鐘聲3.ogg"
+    play music "audio/BGM/school2.ogg" fadeout 1.0 fadein 1.0
+    play sound "audio/SE/school/class_bell3.ogg"
 
     if 0 == love11:
-        "教室裡，一位老師正在整理講義。"
+        "A teacher is sorting handouts in the classroom."
         show Anastasia2 at fit_screen
 
-        a11 "你好，我是 Anastasia 老師。來找座位嗎？"
-        iname "老師好，我叫 [iname]。想先熟悉一下教室。"
-        a11 "歡迎。這份課程簡介給你，有問題隨時問我。"
-        iname "謝謝老師，我會仔細看的。"
-        a11 "慢慢來，先找到自己感興趣的部分。"
+        a11 "Hello, I'm Ms. Anastasia. Looking for a seat?"
+        iname "Hello, I'm [iname]. I just wanted to get familiar with the classroom."
+        a11 "Welcome. Here's a course overview. Ask me if you have any questions."
+        iname "Thank you. I'll read it carefully."
+        a11 "Take your time. Start with whatever interests you."
 
         $ love11 = 1
 
     elif 1 == love11:
         show Anastasia1 at fit_screen
 
-        a11 "[iname]，上次的課程簡介看過了嗎？"
-        iname "看過了，不過有一道例題不太懂。"
-        a11 "我們一起看。先把已知條件圈起來。"
-        play sound "audio/SE/其他/叮.ogg"
-        iname "啊，原來要從這裡開始！"
-        a11 "沒錯。願意開口問，就是進步的第一步。"
+        a11 "[iname], have you read the course overview I gave you?"
+        iname "I have, but there's a sample problem I don't quite understand."
+        a11 "Let's look at it together. First, circle the information we're given."
+        play sound "audio/SE/misc/ding.ogg"
+        iname "Oh, so that's where to start!"
+        a11 "Exactly. Being willing to ask is the first step toward improving."
 
         $ love11 = 2
 
@@ -330,54 +330,54 @@ label classroom:
         if 1 == r_num:
             show Anastasia1 at fit_screen
 
-            a11 "今天的練習，你想先試試哪一題？"
-            iname "最後那題，感覺很有挑戰。"
-            a11 "很好，先試著寫，我在這裡。"
+            a11 "Which practice problem would you like to try first today?"
+            iname "The last one. It looks like a challenge."
+            a11 "Good. Give it a try. I'll be right here."
 
         elif 2 == r_num:
             show Anastasia2 at fit_screen
 
-            iname "老師，我終於自己解出來了！"
-            a11 "做得好。能說說你的解法嗎？"
-            iname "可以，這次換我來講。"
-            a11 "好，我洗耳恭聽。"
+            iname "I finally solved it on my own!"
+            a11 "Well done. Can you explain your approach?"
+            iname "Sure. This time, I'll do the explaining."
+            a11 "All right. I'm all ears."
 
         elif 3 == r_num:
             show Anastasia3 at fit_screen
 
-            a11 "讀累了嗎？先看看窗外，讓眼睛休息一下。"
-            iname "老師也休息一下吧。"
-            a11 "好，等休息完，我們再一起加油。"
+            a11 "Tired of studying? Look out the window and rest your eyes for a moment."
+            iname "You should take a break too."
+            a11 "All right. We'll get back to it together after a little rest."
 
     return
 
 label girl_toilet:
-    scene expression "images/女廁所內_2.png" at fullscreen
+    scene expression "images/girls_restroom_2.png" at fullscreen
     stop sound
-    play music "audio/BGM/安祥.ogg" fadeout 1.0 fadein 1.0
-    play sound "audio/SE/室內/門5.ogg"
+    play music "audio/BGM/peaceful.ogg" fadeout 1.0 fadein 1.0
+    play sound "audio/SE/indoors/door5.ogg"
 
     if 0 == love8:
-        "我在門口聽見有人求助，便探頭確認。"
+        "I hear someone calling for help by the door and peek inside to check."
         show Juliette2 at fit_screen
 
-        play sound "audio/SE/自然/水滴落下1.ogg"
-        j8 "不好意思，可以幫我叫一下工友嗎？水龍頭關不緊。"
-        iname "好，我這就去。"
-        j8 "謝謝！我叫 Juliette。"
-        iname "我叫 [iname]。妳先離積水遠一點吧。"
-        j8 "嗯，你也小心別滑倒。"
+        play sound "audio/SE/nature/water_drop1.ogg"
+        j8 "Excuse me, could you get the janitor? This faucet won't turn off properly."
+        iname "Sure, I'll go right now."
+        j8 "Thanks! I'm Juliette."
+        iname "I'm [iname]. Stay away from the puddle for now."
+        j8 "Okay. Be careful not to slip either."
 
         $ love8 = 1
 
     elif 1 == love8:
         show Juliette1 at fit_screen
 
-        j8 "[iname]，你來得正好！上次還沒好好謝謝你。"
-        iname "水龍頭修好了嗎？"
-        j8 "修好了。多虧你幫忙找人。"
-        iname "小事而已，我在外面等妳吧。"
-        j8 "好，等一下請你喝果汁！"
+        j8 "[iname], perfect timing! I never got to thank you properly."
+        iname "Did the faucet get fixed?"
+        j8 "Yes, thanks to you finding someone to help."
+        iname "It was nothing. I'll wait for you outside."
+        j8 "Okay! I'll buy you some juice in a minute!"
 
         $ love8 = 2
 
@@ -387,61 +387,61 @@ label girl_toilet:
         if 1 == r_num:
             show Juliette1 at fit_screen
 
-            j8 "[iname]，今天也一起去買果汁嗎？"
-            iname "好啊，這次換我請。"
-            j8 "那我可要慢慢挑了。"
+            j8 "[iname], want to get juice together again today?"
+            iname "Sure. My treat this time."
+            j8 "Then I'll take my time choosing."
 
         elif 2 == r_num:
             show Juliette2 at fit_screen
 
-            j8 "放心，今天水龍頭很乖。"
-            iname "那我這個臨時跑腿的可以休息了？"
-            j8 "可以呀，陪我聊聊天就好。"
+            j8 "Don't worry, the faucet is behaving today."
+            iname "So your temporary errand runner gets a break?"
+            j8 "Yep. Just keep me company."
 
         elif 3 == r_num:
             show Juliette3 at fit_screen
 
-            j8 "我正準備走，你也要回去了嗎？"
-            iname "嗯，要一起走到校門口嗎？"
-            j8 "好呀，等我一下，馬上就來。"
+            j8 "I was just about to leave. Are you heading back too?"
+            iname "Yeah. Want to walk to the school gate together?"
+            j8 "Sure. Give me a second, I'll be right there."
 
     return
 
 label police_office:
     scene expression "images/police.png" at fullscreen
     stop sound
-    play music "audio/BGM/冷靜系.ogg" fadeout 1.0 fadein 1.0
-    play sound "audio/SE/室內/門5.ogg"
+    play music "audio/BGM/calm.ogg" fadeout 1.0 fadein 1.0
+    play sound "audio/SE/indoors/door5.ogg"
 
     if 0 == love12:
-        "我把在公車站撿到的錢包帶進警察局，一名女警從櫃檯後抬起頭。"
+        "I bring the wallet I found at the bus stop to the police station. An officer looks up from behind the counter."
         show Seraphina1 at fit_screen
 
-        s12 "你好，有什麼需要幫忙的嗎？"
-        iname "我撿到這個錢包，想交給你們。"
-        s12 "謝謝你送過來。我是 Seraphina，請問怎麼稱呼你？"
-        iname "我叫 [iname]，是在附近的站牌旁撿到的。"
-        s12 "[iname]……好的，我記下來了。能再告訴我大概的時間嗎？"
-        "我回想剛才的經過，她耐心地逐項確認。"
-        iname "希望失主能早點找回去。"
-        s12 "我們會處理的。對方發現東西沒少，一定會鬆一口氣。"
-        s12 "回去路上小心，也謝謝你的熱心。"
+        s12 "Hello. How can I help you?"
+        iname "I found this wallet and wanted to hand it in."
+        s12 "Thank you for bringing it in. I'm Seraphina. May I have your name?"
+        iname "I'm [iname]. I found it by a bus stop nearby."
+        s12 "[iname]... All right, I've written that down. Can you tell me roughly what time it was?"
+        "I think back over what happened as she patiently checks each detail."
+        iname "I hope the owner gets it back soon."
+        s12 "We'll take care of it. They'll be relieved to find everything still inside."
+        s12 "Take care on your way home, and thank you for helping."
 
         $ love12 = 1
 
     elif 1 == love12:
         show Seraphina2 at fit_screen
 
-        s12 "[iname]，又見面了。是來問錢包的事嗎？"
-        iname "嗯，剛好經過，想知道有沒有找到失主。"
-        s12 "已經領回去了。對方還特別拜託我們向你道謝。"
-        iname "太好了，我一直怕裡面有什麼急用的東西。"
-        s12 "你看起來比失主還緊張呢。"
-        iname "換成我弄丟錢包，大概連午餐都沒著落了。"
-        play sound "audio/SE/音效/輕快的聲音2.ogg"
-        "她原本認真的神情放鬆下來，輕輕笑了一聲。"
-        s12 "那你可要收好自己的。下次見面，希望也只是這樣輕鬆聊聊。"
-        iname "好，妳也別忙到忘記吃午餐。"
+        s12 "[iname], good to see you again. Here about the wallet?"
+        iname "Yeah. I was passing by and wondered if you'd found the owner."
+        s12 "They've already picked it up. They specifically asked us to thank you."
+        iname "That's great. I was worried there might be something they needed urgently in there."
+        s12 "You seem more worried than the owner."
+        iname "If I lost my wallet, I probably wouldn't even have money for lunch."
+        play sound "audio/SE/effects/cheerful2.ogg"
+        "Her serious expression softens, and she gives a quiet laugh."
+        s12 "Then keep yours safe. I hope our next meeting is just another friendly chat too."
+        iname "Sure. And don't get so busy you forget lunch."
 
         $ love12 = 2
 
@@ -451,29 +451,29 @@ label police_office:
         if 1 == r_num:
             show Seraphina1 at fit_screen
 
-            s12 "[iname]，你站在公告欄前看了好久。"
-            iname "這張防詐宣導畫得很有趣，是妳做的嗎？"
-            s12 "嗯，希望大家願意多看兩眼。會太花俏嗎？"
-            iname "不會，連我都把提醒看完了。"
-            s12 "那就值得了。你的感想，我收下了。"
+            s12 "[iname], you've been looking at that noticeboard for a while."
+            iname "This anti-scam poster is really fun. Did you make it?"
+            s12 "Yes. I hoped it would get people to stop and read. Is it too flashy?"
+            iname "No. It even got me to read all the advice."
+            s12 "Then it was worth it. Thanks for the feedback."
 
         elif 2 == r_num:
             show Seraphina2 at fit_screen
 
-            s12 "今天怎麼這麼安靜？有心事？"
-            iname "只是看到妳在忙，不想打斷妳。"
-            s12 "剛好告一段落。我有幾分鐘，可以聽你說。"
-            iname "那就聊聊今天遇到的趣事吧。"
-            s12 "好啊，值班時能聽到一件開心的事也不錯。"
+            s12 "You're quiet today. Something on your mind?"
+            iname "You looked busy. I didn't want to interrupt."
+            s12 "I've just finished up. I have a few minutes if you want to talk."
+            iname "Then let me tell you something funny that happened today."
+            s12 "I'd like that. A cheerful story is always welcome during a shift."
 
         elif 3 == r_num:
             show Seraphina3 at fit_screen
 
-            s12 "來得真巧，我正準備下班。"
-            iname "辛苦了。今天有好好吃飯嗎？"
-            s12 "有，你上次的提醒我還記得。倒是晚餐還沒決定。"
-            iname "附近有間麵店，要不要一起去？"
-            s12 "好，等我交接完。今天換你介紹熟悉的地方給我。"
+            s12 "Good timing. I'm just about to finish my shift."
+            iname "Long day? Did you get a proper meal today?"
+            s12 "I did. I remembered your reminder. Still haven't decided on dinner, though."
+            iname "There's a noodle shop nearby. Want to go together?"
+            s12 "Sure, once I finish handing over. Today, you can show me one of your favorite places."
 
     hide Seraphina1
     hide Seraphina2
@@ -481,86 +481,86 @@ label police_office:
     return
 
 label beach_scene:
-    scene expression "images/海.png" at fullscreen
+    scene expression "images/sea.png" at fullscreen
     stop sound
-    play music "audio/BGM/夏.ogg" fadeout 1.0 fadein 1.0
-    play sound "audio/SE/人/步行.ogg"
+    play music "audio/BGM/summer.ogg" fadeout 1.0 fadein 1.0
+    play sound "audio/SE/human/footsteps.ogg"
 
-    iname "今天的海……比想像中還漂亮。"
+    iname "The sea today... It's even prettier than I imagined."
 
-    iname "風吹起來涼涼的，海浪的聲音也讓人很放鬆。"
+    iname "The breeze is cool, and the sound of the waves is so relaxing."
 
-    iname "難得都來到海邊了，只站在這裡看，好像有點可惜。"
+    iname "I've come all the way to the beach. It feels like a waste to just stand here looking."
 
-    iname "嗯……下去游一下好了。"
+    iname "Hmm... I think I'll go for a swim."
 
-    iname "反正看起來浪也不算大。"
+    iname "The waves don't look that big, anyway."
 
-    # 如果有游泳或海面的背景，可以在這裡切換
+    # Switch to a swimming or open-water background here if one is available.
     # scene beach_sea
     # with dissolve
 
-    iname "呼……海水比我想像中的還冷。"
+    iname "Whew... The water's colder than I expected."
 
-    iname "不過游一游之後，感覺還不錯。"
+    iname "But once I get moving, it feels pretty good."
 
-    iname "再往前一點好了……"
-
-    pause 1.0
-
-    iname "……咦？"
-
-    play music "audio/BGM/恐怖.ogg" fadeout 1.0 fadein 1.0
-    play sound "audio/SE/人/心跳鼓動.ogg" loop
-    iname "奇怪，我是不是游得太遠了？"
-
-    iname "岸邊看起來……怎麼突然變得這麼遠？"
-
-    iname "算了，先游回去。"
+    iname "Just a little farther..."
 
     pause 1.0
 
-    iname "呼……呼……"
+    iname "...Huh?"
 
-    iname "怎麼回事？"
+    play music "audio/BGM/horror.ogg" fadeout 1.0 fadein 1.0
+    play sound "audio/SE/human/heartbeat.ogg" loop
+    iname "Wait, did I swim too far out?"
 
-    iname "我明明一直往岸邊游……為什麼距離好像完全沒有變？"
+    iname "The shore... Why does it suddenly look so far away?"
 
-    iname "不行……手開始沒力了。"
+    iname "Never mind. I'll swim back first."
 
-    iname "冷靜一點……不能慌。"
+    pause 1.0
 
-    iname "慢慢游……慢慢游就好……"
+    iname "Huff... Huff..."
+
+    iname "What's happening?"
+
+    iname "I keep swimming toward the shore... Why doesn't it seem any closer?"
+
+    iname "No... My arms are getting weak."
+
+    iname "Stay calm... Don't panic."
+
+    iname "Just swim slowly... Nice and slow..."
 
     pause 1.5
 
-    iname "哈……哈……"
+    iname "Hah... Hah..."
 
-    iname "糟了……"
+    iname "Oh no..."
 
-    iname "腳……抽筋了……"
+    iname "My leg... It's cramping..."
 
-    iname "等等……"
+    iname "Wait..."
 
-    iname "有人嗎……？"
+    iname "Is anyone there...?"
 
-    iname "救……"
+    iname "Help..."
 
     pause 1.0
 
-    iname "不行……喊不出聲……"
+    iname "I can't... I can't get my voice out..."
 
-    iname "好累……"
+    iname "So tired..."
 
-    iname "眼睛……也快睜不開了……"
+    iname "I can barely... keep my eyes open..."
 
-    iname "早知道……就不該游這麼遠……"
+    iname "I shouldn't have... swum out this far..."
 
     iname "……"
 
-    iname "海浪的聲音……"
+    iname "The sound of the waves..."
 
-    iname "怎麼突然……變得這麼遠……"
+    iname "Why does it suddenly... sound so far away...?"
 
     stop sound fadeout 2.0
     stop music fadeout 2.0
@@ -572,14 +572,14 @@ label beach_scene:
 label bad_end:
     scene black
     stop sound fadeout 1.0
-    play music "audio/BGM/恐怖.ogg" fadeout 1.0 fadein 1.0
-    play sound "audio/SE/感情音效/短音03.ogg"
+    play music "audio/BGM/horror.ogg" fadeout 1.0 fadein 1.0
+    play sound "audio/SE/emotions/short_tone03.ogg"
 
     centered "{size=60}THE END{/size}"
 
     pause 2.0
 
-    centered "{size=38}沉入海中的夏日{/size}"
+    centered "{size=38}A Summer Lost Beneath the Waves{/size}"
 
     pause 3.0
 
@@ -589,70 +589,70 @@ label end_run_menu:
     stop sound fadeout 0.5
     
     menu:
-        "回家":
+        "Go home":
             jump go_home
-        "再到處逛逛":
+        "Keep exploring":
             jump end_turn
 
 label school_03:
-    scene expression "images/校舍2_0.png" at fullscreen
+    scene expression "images/school_building2_0.png" at fullscreen
     stop sound
-    play music "audio/BGM/女主角.ogg" fadeout 1.0 fadein 1.0
-    play sound "audio/SE/人/步行.ogg"
+    play music "audio/BGM/heroine.ogg" fadeout 1.0 fadein 1.0
+    play sound "audio/SE/human/footsteps.ogg"
     
     if 0 == love3:
-        "午後的陽光從校舍旁的樹葉間灑落，微風吹過，帶著淡淡的青草香。"
+        "Afternoon sunlight filters through the leaves beside the school building. A breeze carries the faint scent of grass."
 
-        "我沿著校舍旁的小路走著，正準備回教室，忽然看見前方站著一名女孩。"
+        "I'm walking along the path beside the school, about to head back to class, when I notice a girl up ahead."
         
         show Victoria2 at fit_screen
         
         iname "……"
 
-        iname "好漂亮……"
+        iname "She's so pretty..."
     
-        "我不小心把心裡的話說了出來。"
+        "I accidentally say what I'm thinking out loud."
     
-        v3 "嗯？"
+        v3 "Hmm?"
     
-        "女孩抬起頭，正好與我四目相接。"
+        "The girl looks up, and our eyes meet."
     
-        iname "啊！沒、沒什麼！"
+        iname "Ah! N-nothing!"
     
-        v3 "真的嗎？"
+        v3 "Really?"
     
-        "她微微歪著頭，嘴角帶著一點笑意。"
+        "She tilts her head slightly, a hint of a smile on her lips."
     
-        v3 "可是我好像聽到有人說『好漂亮』。"
+        v3 "Because I thought I heard someone say I was pretty."
     
-        iname "妳聽錯了。"
+        iname "You must have misheard."
     
-        v3 "這附近好像只有我們兩個耶。"
+        v3 "But we're the only two people here."
     
         iname "……"
     
-        v3 "呵呵。"
+        v3 "Hehe."
     
-        "她忍不住笑了起來。"
+        "She can't help laughing."
     
-        v3 "你這個人還滿有趣的。"
+        v3 "You're pretty funny."
     
-        iname "第一次見面就這樣取笑別人，也沒好到哪裡去吧。"
+        iname "Teasing someone you just met isn't exactly polite either."
     
-        v3 "我們是第一次見面嗎？"
+        v3 "Have we only just met?"
     
-        iname "咦？"
+        iname "Huh?"
     
-        v3 "你真的完全不記得我？"
+        v3 "You really don't remember me at all?"
         
         hide Victoria2
     
-        "女孩向前走了兩步，抬頭仔細看著我。"
+        "She takes two steps closer and looks up at me carefully."
         
         show Victoria2 at fullscreen
     
-        play sound "audio/SE/人/心跳鼓動.ogg"
-        "距離突然拉近，讓我下意識往後退了一小步。"
+        play sound "audio/SE/human/heartbeat.ogg"
+        "The sudden closeness makes me instinctively take a small step back."
 
         $ love3 = 1
     
@@ -660,60 +660,60 @@ label school_03:
     
         show Victoria1 at fit_screen
     
-        iname "等等……我們以前見過？"
+        iname "Wait... Have we met before?"
 
-        v3 "也不能算正式見過啦。"
+        v3 "Well, not properly."
     
-        v3 "之前放學的時候，你不是幫忙把散落在走廊上的講義撿起來嗎？"
+        v3 "Remember helping pick up those handouts scattered in the hallway after school?"
     
-        iname "之前……"
+        iname "That time..."
     
-        play sound "audio/SE/心情/思考.ogg"
-        "我想了一下，隱約記得之前確實有這麼一回事。"
+        play sound "audio/SE/moods/thinking.ogg"
+        "I think for a moment and vaguely remember something like that happening."
     
-        iname "原來那時候妳也在？"
+        iname "Oh, you were there too?"
     
-        v3 "嗯。"
+        v3 "Yeah."
     
-        v3 "我本來想跟你說謝謝，結果你撿完之後就直接走掉了。"
+        v3 "I wanted to thank you, but you left as soon as you finished picking them up."
     
-        iname "那只是順手而已，不用特別道謝啦。"
+        iname "I was just lending a hand. You don't have to thank me."
     
-        v3 "可是對我來說，還是幫了很大的忙。"
+        v3 "But it really helped me a lot."
     
-        "女孩露出溫柔的笑容。"
+        "She gives me a gentle smile."
     
-        v3 "所以……謝謝你。"
+        v3 "So... thank you."
     
-        iname "嗯……不客氣。"
+        iname "Um... You're welcome."
     
-        "奇怪。"
+        "That's strange."
     
-        "明明只是很普通的一句道謝，我卻突然不知道該把視線放在哪裡。"
+        "It was just a simple thank-you, but suddenly I don't know where to look."
     
-        v3 "你臉紅了？"
+        v3 "Are you blushing?"
     
-        iname "才沒有。"
+        iname "No, I'm not."
     
-        v3 "有喔。"
+        v3 "Yes, you are."
     
-        iname "是太陽曬的。"
+        iname "It's the sun."
     
-        v3 "這裡明明是陰影下面。"
+        v3 "We're standing in the shade."
     
         iname "……"
     
-        v3 "噗……哈哈哈。"
+        v3 "Pfft... Hahaha."
     
-        iname "妳很喜歡捉弄人是不是？"
+        iname "You really like teasing people, don't you?"
     
-        v3 "可能只喜歡捉弄反應有趣的人。"
+        v3 "Maybe just the ones with funny reactions."
     
-        iname "所以我變成妳的玩具了？"
+        iname "So I'm your new toy?"
     
-        v3 "目前還在觀察。"
+        v3 "I'm still deciding."
     
-        iname "拜託不要觀察這種奇怪的事情。"
+        iname "Please don't spend your time deciding things like that."
     
         $ love3 = 2
     
@@ -727,94 +727,94 @@ label school_03:
         elif 3 == r_num:
             show Victoria3 at fit_screen
             
-        v3 "你現在要去哪裡？"
+        v3 "Where are you heading now?"
 
-        iname "準備到處走走。妳呢？"
+        iname "I was going to wander around. You?"
 
-        v3 "我也是。"
+        v3 "Me too."
 
-        v3 "可是……"
+        v3 "But..."
 
-        iname "可是？"
+        iname "But?"
 
-        v3 "我剛轉來沒多久，還不是很熟這棟校舍。"
+        v3 "I only transferred here recently. I'm still not familiar with this building."
 
-        iname "迷路了？"
+        iname "Are you lost?"
 
-        v3 "才、才不是迷路。"
+        v3 "N-no, I'm not lost."
 
-        iname "那妳站在這裡做什麼？"
+        iname "Then what are you doing here?"
 
-        v3 "……確認方向。"
+        v3 "...Checking my bearings."
 
-        iname "那就是迷路吧。"
+        iname "So you're lost."
 
-        v3 "不一樣。"
+        v3 "That's different."
 
-        iname "哪裡不一樣？"
+        iname "How is it different?"
 
-        v3 "女生說不一樣，就是不一樣。"
+        v3 "If a girl says it's different, it's different."
 
-        iname "這是什麼奇怪的規則……"
+        iname "What kind of rule is that...?"
     
-        v3 "所以，你願不願意帶我走走？" 
+        v3 "So, would you show me around?"
         
-        iname "當然可以。" 
+        iname "Of course."
         
-        v3 "真的？" 
+        v3 "Really?"
         
-        iname "反正我也正好要走走。" 
+        iname "I was going for a walk anyway."
         
-        v3 "那就麻煩你囉。" 
+        v3 "Then I'll leave it to you."
         
-        "女孩走到我的身旁。"
-        "淡淡的髮香隨著微風飄來。"
+        "She comes to stand beside me."
+        "The breeze carries a faint fragrance from her hair."
         
-        v3 "走吧。" 
+        v3 "Let's go."
         
-        iname "嗯。" 
+        iname "Yeah."
         
-        "我們並肩沿著校舍旁的小路向前走去。"
+        "We walk side by side along the path beside the school."
     
     jump end_run_menu
     
 label school_04:
-    scene expression "images/中型終點站_0.png" at fullscreen
+    scene expression "images/bus_terminal_0.png" at fullscreen
     stop sound
-    play music "audio/BGM/冷靜系.ogg" fadeout 1.0 fadein 1.0
-    play sound "audio/SE/人/步行.ogg"
+    play music "audio/BGM/calm.ogg" fadeout 1.0 fadein 1.0
+    play sound "audio/SE/human/footsteps.ogg"
 
     menu:
-        "去警察局":
-            call police_office
+        "Visit the police station":
+            call police_office from _call_police_office
 
-        "去海邊走走":
+        "Take a walk by the sea":
             jump beach_scene
 
-        "在這等公車":
+        "Wait for the bus":
             if 0 == love5:
-                "站牌旁，一名戴著眼鏡的女孩正低頭看書。"
+                "A girl wearing glasses is reading a book beside the bus stop."
                 show Amelia2 at fit_screen
 
-                iname "不好意思，往圖書館的公車是在這裡等嗎？"
-                a5 "對，下一班還要五分鐘。你也喜歡看書？"
-                iname "偶爾。妳手上那本好看嗎？"
-                a5 "很好看……差點讓我錯過公車。我叫 Amelia。"
-                iname "我叫 [iname]。車來了，我提醒妳。"
-                a5 "謝謝，那我就放心看完這一頁了。"
+                iname "Excuse me, is this where I catch the bus to the library?"
+                a5 "Yes. The next one is in five minutes. Do you like reading too?"
+                iname "Sometimes. Is that book good?"
+                a5 "It's great... It nearly made me miss my bus. I'm Amelia."
+                iname "I'm [iname]. I'll let you know when the bus gets here."
+                a5 "Thanks. Now I can finish this page without worrying."
 
                 $ love5 = 1
 
             elif 1 == love5:
                 show Amelia1 at fit_screen
 
-                a5 "[iname]，又見面了。今天也去圖書館？"
-                iname "嗯，想找妳上次看的那本書。"
-                play sound "audio/SE/其他/叮.ogg"
-                a5 "我看完了，可以借你。"
-                iname "真的？我會好好保管的。"
-                a5 "看完再告訴我，你最喜歡哪一段。"
-                iname "好，下次就在這裡聊。"
+                a5 "[iname], we meet again. Heading to the library today too?"
+                iname "Yeah. I want to find that book you were reading last time."
+                play sound "audio/SE/misc/ding.ogg"
+                a5 "I've finished it. You can borrow mine."
+                iname "Really? I'll take good care of it."
+                a5 "Tell me your favorite part when you're done."
+                iname "Sure. We can talk about it here next time."
 
                 $ love5 = 2
 
@@ -824,61 +824,61 @@ label school_04:
                 if 1 == r_num:
                     show Amelia1 at fit_screen
 
-                    iname "今天的粉紅眼鏡很適合妳。"
-                    a5 "你連這個都注意到了？"
-                    iname "因為剛剛一直在找妳啊。"
-                    a5 "那……下次我也會留意你有沒有來。"
+                    iname "Those pink glasses really suit you."
+                    a5 "You even noticed that?"
+                    iname "Well, I was looking for you."
+                    a5 "Then... I'll keep an eye out for you next time too."
 
                 elif 2 == r_num:
                     show Amelia2 at fit_screen
 
-                    a5 "今天想看推理故事，還是旅行散文？"
-                    iname "妳推薦哪本，我就看哪本。"
-                    a5 "這麼相信我？那我得認真選了。"
-                    iname "慢慢選，反正公車還沒來。"
+                    a5 "In the mood for a mystery or some travel essays today?"
+                    iname "I'll read whichever you recommend."
+                    a5 "You trust me that much? I'd better choose carefully."
+                    iname "Take your time. The bus isn't here yet."
 
                 elif 3 == r_num:
                     show Amelia3 at fit_screen
 
-                    iname "今天打扮得很清爽，要出門走走？"
-                    a5 "想去書店逛逛。你有空嗎？"
-                    iname "有啊，一起去吧。"
-                    a5 "太好了，這次不用一個人挑書了。"
+                    iname "You look ready for a day out. Going somewhere?"
+                    a5 "I thought I'd browse the bookstore. Are you free?"
+                    iname "I am. Let's go together."
+                    a5 "Great. I won't have to pick out books on my own this time."
 
     jump end_run_menu
     
 label school_05:
-    scene expression "images/走廊_0.png" at fullscreen
+    scene expression "images/hallway_0.png" at fullscreen
     stop sound
-    play music "audio/BGM/學校2.ogg" fadeout 1.0 fadein 1.0
-    play sound "audio/SE/人/步行.ogg"
+    play music "audio/BGM/school2.ogg" fadeout 1.0 fadein 1.0
+    play sound "audio/SE/human/footsteps.ogg"
     menu:
-        "前往教室":
-            call classroom
+        "Go to the classroom":
+            call classroom from _call_classroom
         
-        "在這走走":
+        "Walk around here":
             if 0 == love9:
-                "走廊的布告欄前，一名女孩正在貼海報。"
+                "A girl is putting up a poster on the hallway noticeboard."
                 show Arabella2 at fit_screen
 
-                iname "需要幫忙扶住嗎？"
-                a9 "太好了！幫我按住左邊就行。"
-                iname "這樣有貼正嗎？"
-                a9 "剛剛好！我是 Arabella，謝謝你。"
-                iname "我叫 [iname]。海報畫得很好看。"
-                a9 "嘿嘿，那是我畫的喔。"
+                iname "Need a hand holding it up?"
+                a9 "That would be great! Just hold down the left side."
+                iname "Is it straight like this?"
+                a9 "Perfect! I'm Arabella. Thank you."
+                iname "I'm [iname]. The poster looks great."
+                a9 "Hehe, I drew it myself."
 
                 $ love9 = 1
 
             elif 1 == love9:
                 show Arabella1 at fit_screen
 
-                a9 "[iname]！上次的海報，已經有人來報名了。"
-                iname "看來妳的畫很受歡迎。"
-                play sound "audio/SE/音效/輕快的聲音2.ogg"
-                a9 "也有你的功勞。這張小書籤送你。"
-                iname "也是妳畫的？我會好好收藏。"
-                a9 "你喜歡就好，下次再畫別的給你看。"
+                a9 "[iname]! People have already signed up after seeing our poster."
+                iname "Looks like your artwork is a hit."
+                play sound "audio/SE/effects/cheerful2.ogg"
+                a9 "You helped too. Here's a little bookmark for you."
+                iname "Did you draw this too? I'll treasure it."
+                a9 "I'm glad you like it. I'll show you something else next time."
 
                 $ love9 = 2
 
@@ -888,57 +888,57 @@ label school_05:
                 if 1 == r_num:
                     show Arabella1 at fit_screen
 
-                    a9 "新海報用藍色還是綠色比較好？"
-                    iname "藍色吧，像今天的天空。"
-                    a9 "好，就聽你的！"
+                    a9 "Would blue or green look better on the new poster?"
+                    iname "Blue, like today's sky."
+                    a9 "Okay, blue it is!"
 
                 elif 2 == r_num:
                     show Arabella2 at fit_screen
 
-                    a9 "我的貼海報搭檔來啦。"
-                    iname "今天也有任務？"
-                    a9 "今天休息，陪我散個步就好。"
+                    a9 "My poster partner is here."
+                    iname "Do we have another mission today?"
+                    a9 "It's a day off. Just take a walk with me."
 
                 elif 3 == r_num:
                     show Arabella3 at fit_screen
 
-                    a9 "我想畫走廊的風景，你願意當模特兒嗎？"
-                    iname "可以，不過別把我畫得太呆。"
-                    a9 "放心，我會畫出你最好看的樣子。"
+                    a9 "I want to draw the hallway. Would you model for me?"
+                    iname "Sure, but don't make me look too silly."
+                    a9 "Don't worry. I'll make you look your best."
             
     jump end_run_menu
     
 label school_06:
-    scene expression "images/校舍裡_0.png" at fullscreen
+    scene expression "images/school_interior_0.png" at fullscreen
     stop sound
-    play music "audio/BGM/柔和系2.ogg" fadeout 1.0 fadein 1.0
+    play music "audio/BGM/gentle2.ogg" fadeout 1.0 fadein 1.0
     
     menu:
-        "前往女廁":
-            call girl_toilet
+        "Go to the girls' restroom":
+            call girl_toilet from _call_girl_toilet
             
-        "待在這兒":
+        "Stay here":
             if 0 == love10:
-                "窗邊，一名女孩正在整理散落的筆記。"
+                "A girl by the window is gathering scattered notes."
                 show Rosalie2 at fit_screen
 
-                iname "這張也是妳的嗎？"
-                play sound "audio/SE/心情/唉呀呀.ogg"
-                r10 "對！謝謝你，剛剛被風吹散了。"
-                iname "我幫妳壓住這邊吧。"
-                r10 "太好了。我叫 Rosalie，你呢？"
-                iname "我叫 [iname]。很高興認識妳。"
+                iname "Is this page yours too?"
+                play sound "audio/SE/moods/oh_dear.ogg"
+                r10 "Yes! Thank you. The wind blew them everywhere."
+                iname "I'll hold down this side for you."
+                r10 "Great. I'm Rosalie. And you?"
+                iname "I'm [iname]. Nice to meet you."
 
                 $ love10 = 1
 
             elif 1 == love10:
                 show Rosalie1 at fit_screen
 
-                r10 "[iname]，今天我有帶資料夾喔。"
-                iname "這下不怕風吹了。"
-                r10 "不過，還是希望你能留下來陪我一下。"
-                iname "好啊，剛好我也想休息。"
-                r10 "那就一起坐這裡吧。"
+                r10 "[iname], I brought a folder today."
+                iname "No more worrying about the wind, then."
+                r10 "But I'd still like you to stay with me for a bit."
+                iname "Sure. I could use a break too."
+                r10 "Then come sit here with me."
 
                 $ love10 = 2
 
@@ -948,61 +948,61 @@ label school_06:
                 if 1 == r_num:
                     show Rosalie1 at fit_screen
 
-                    r10 "今天也幫你留了位子。"
-                    iname "妳怎麼知道我會來？"
-                    r10 "不知道呀，只是有點期待。"
+                    r10 "I saved you a seat again today."
+                    iname "How did you know I'd come?"
+                    r10 "I didn't. I was just hoping you would."
 
                 elif 2 == r_num:
                     show Rosalie2 at fit_screen
 
-                    r10 "筆記終於整理完了！"
-                    iname "辛苦了，要去買點喝的嗎？"
-                    r10 "好，跟你一起去。"
+                    r10 "My notes are finally organized!"
+                    iname "Nice work. Want to get something to drink?"
+                    r10 "Sure. Let's go together."
 
                 elif 3 == r_num:
                     show Rosalie3 at fit_screen
 
-                    iname "今天心情不錯？"
-                    r10 "嗯，事情都忙完了，又剛好遇見你。"
-                    iname "那就再聊一會兒吧。"
-                    r10 "好呀，我不趕時間。"
+                    iname "In a good mood today?"
+                    r10 "Yeah. I finished everything I had to do, and then I ran into you."
+                    iname "Then let's talk a little longer."
+                    r10 "Sure. I'm in no hurry."
             
     jump end_run_menu
     
 label school_07:
-    scene expression "images/操場夏_0.png" at fullscreen
+    scene expression "images/school_field_summer_0.png" at fullscreen
     stop sound
-    play music "audio/BGM/夏.ogg" fadeout 1.0 fadein 1.0
-    play sound "audio/SE/人/步行.ogg"
+    play music "audio/BGM/summer.ogg" fadeout 1.0 fadein 1.0
+    play sound "audio/SE/human/footsteps.ogg"
 
     if 0 == love2:
 
-        iname "今天天氣真好……偶爾來操場走走，好像也不錯。"
+        iname "It's such a nice day... A walk around the field every now and then sounds pretty good."
 
         show Isabella2 at fit_screen
     
-        i2 "嘿——！小心！"
+        i2 "Hey! Watch out!"
     
-        iname "咦？"
+        iname "Huh?"
     
-        i2 "球！球滾到你那邊去了！"
+        i2 "The ball! It's rolling your way!"
     
-        iname "喔……這個嗎？"
+        iname "Oh... This one?"
     
-        i2 "對對對！麻煩幫我踢回來一下！"
+        i2 "Yes, yes! Could you kick it back?"
     
-        iname "接好囉。"
+        iname "Here it comes."
     
-        i2 "來吧！"
+        i2 "Go for it!"
     
-        iname "嘿！"
+        iname "Hey!"
     
-        play sound "audio/SE/其他/咚.ogg"
-        i2 "哇！漂亮！正中紅心！"
+        play sound "audio/SE/misc/thud.ogg"
+        i2 "Wow! Nice! Right on target!"
     
-        iname "只是把球踢回去而已，沒那麼誇張吧。"
+        iname "I just kicked the ball back. Isn't that a bit much?"
     
-        i2 "哈哈，稱讚別人的時候就是要誇張一點嘛！"
+        i2 "Haha, you've got to go all out when you compliment someone!"
         
         $ love2 = 1
     
@@ -1010,51 +1010,51 @@ label school_07:
     
         show Isabella1 at fit_screen
     
-        iname "妳還真有精神。"
+        iname "You really are full of energy."
     
-        i2 "今天天氣這麼好，沒精神不是太浪費了嗎？"
+        i2 "With weather this nice, wouldn't it be a waste not to be?"
     
-        iname "這倒也是。"
+        iname "Fair enough."
     
-        i2 "你是第一次來這邊嗎？以前好像沒看過你。"
+        i2 "Is this your first time here? I don't think I've seen you before."
     
-        iname "沒有，我偶爾會來，只是平常不太會在操場待太久。"
+        iname "No, I come sometimes. I just don't usually stay on the field for long."
     
-        i2 "原來如此。難怪我沒印象。"
+        i2 "Oh, that explains why I don't remember you."
     
-        iname "妳每天都來？"
+        iname "Do you come every day?"
     
-        i2 "差不多吧！跑跑步、曬曬太陽，有時候跟朋友玩球。"
+        i2 "Pretty much! I run, enjoy the sunshine, and sometimes play ball with friends."
     
-        iname "難怪看起來這麼有活力。"
+        iname "No wonder you're so lively."
     
-        i2 "咦？這算是在稱讚我嗎？"
+        i2 "Oh? Was that a compliment?"
     
-        iname "應該算吧。"
+        iname "I guess so."
     
-        i2 "什麼叫『應該算』啦！"
+        i2 "What do you mean, you guess so?"
     
-        iname "好吧，是稱讚。"
+        iname "Okay, yes. It was a compliment."
     
-        i2 "嘿嘿，那我就收下了。"
+        i2 "Hehe, then I'll take it."
     
-        iname "妳很容易滿足嘛。"
+        iname "You're easy to please."
     
-        i2 "開心一點又不用花錢，當然要多開心一點啊。"
+        i2 "Being happy doesn't cost anything. Might as well enjoy it as much as you can."
     
-        iname "……這句話好像滿有道理的。"
+        iname "...That actually makes a lot of sense."
     
-        i2 "對吧？"
+        i2 "Right?"
     
-        i2 "而且你剛剛一個人站在這裡，看起來一副心事重重的樣子。"
+        i2 "Besides, you were standing here all alone looking like you had the weight of the world on your shoulders."
     
-        iname "有這麼明顯嗎？"
+        iname "Was it that obvious?"
     
-        i2 "非常明顯。"
+        i2 "Extremely."
     
-        iname "我只是在想一些事情而已。"
+        iname "I was just thinking about a few things."
     
-        i2 "那就先別想啦。"
+        i2 "Then stop thinking for a bit."
         
         $ love2 = 2
     
@@ -1069,94 +1069,94 @@ label school_07:
         elif 3 == r_num:
             show Isabella3 at fit_screen
         
-        iname "咦？"
+        iname "Huh?"
     
-        i2 "有些事情坐在房間裡想一百次也不會有答案。"
+        i2 "Some things won't make sense even if you sit in your room thinking them over a hundred times."
     
-        i2 "不如先跑一圈，等腦袋清醒一點再想。"
+        i2 "Why not run a lap first? You can think about them with a clearer head afterward."
     
-        iname "妳該不會是在邀我跑步吧？"
+        iname "Are you asking me to go running?"
     
-        i2 "答對了！"
+        i2 "You got it!"
     
-        iname "可是我今天完全沒打算運動。"
+        iname "But I wasn't planning to exercise at all today."
     
-        i2 "人生就是要有一點突發事件才有趣嘛。"
+        i2 "A little spontaneity makes life interesting."
     
-        iname "這種突發事件聽起來會很累。"
+        iname "This kind of spontaneity sounds exhausting."
     
-        i2 "放心，我會跑慢一點。"
+        i2 "Don't worry. I'll go slowly."
     
         iname "……"
     
-        i2 "怎麼？怕輸給女生？"
+        i2 "What? Afraid of losing to a girl?"
     
-        iname "妳這激將法也太明顯了。"
+        iname "You're being pretty obvious about trying to bait me."
     
-        i2 "那你中不中計？"
+        i2 "So, is it working?"
     
-        iname "……一圈而已。"
+        iname "...Just one lap."
     
-        i2 "成交！"
+        i2 "Deal!"
     
-        i2 "從這裡開始，跑到前面的球門，再繞回來！"
+        i2 "Start here, run to that goal up ahead, then circle back!"
     
-        iname "等等，妳不是說慢慢跑嗎？"
+        iname "Wait, didn't you say we'd go slowly?"
     
-        i2 "預備——"
+        i2 "Ready..."
     
-        iname "喂，我還沒準備好！"
+        iname "Hey, I'm not ready yet!"
     
-        play sound "audio/SE/人/步行.ogg"
-        i2 "三、二、一——跑！"
+        play sound "audio/SE/human/footsteps.ogg"
+        i2 "Three, two, one... Go!"
     
-        iname "喂！"
+        iname "Hey, wait!"
     
-        i2 "哈哈哈！快點快點！"
+        i2 "Hahaha! Come on, come on!"
     
-        iname "這傢伙……"
+        iname "This girl..."
     
-        iname "不過……"
+        iname "Still..."
     
-        iname "好像真的讓人沒辦法一直悶悶不樂。"
+        iname "She really does make it hard to stay gloomy."
     
-        i2 "你在後面碎碎念什麼啊？再不快點我就要贏囉！"
+        i2 "What are you muttering back there? Hurry up or I'm going to win!"
     
-        iname "誰說我要輸了！"
+        iname "Who says I'm going to lose?"
     
-        i2 "那就來追我啊！"
+        i2 "Then catch me if you can!"
 
     jump end_run_menu
 
 label school_09:
-    scene expression "images/中庭秋_1.png" at fullscreen
+    scene expression "images/courtyard_autumn_1.png" at fullscreen
     stop sound
-    play music "audio/BGM/秋.ogg" fadeout 1.0 fadein 1.0
-    play sound "audio/SE/人/步行.ogg"
+    play music "audio/BGM/autumn.ogg" fadeout 1.0 fadein 1.0
+    play sound "audio/SE/human/footsteps.ogg"
 
     if 0 == love7:
-        "中庭的長椅旁，一名女孩正伸手接住飄落的葉子。"
+        "Beside a courtyard bench, a girl reaches out to catch a falling leaf."
         show Gabriella3 at fit_screen
 
-        iname "在收集落葉嗎？"
-        g7 "嗯，想挑幾片漂亮的，拿來做書籤。"
-        iname "這片如何？顏色很完整。"
-        g7 "正好！謝謝你，我叫 Gabriella。"
-        iname "我叫 [iname]。原來落葉還能這樣用。"
-        g7 "下次做好了，拿給你看。"
+        iname "Collecting leaves?"
+        g7 "Yeah. I want to pick a few pretty ones to make bookmarks."
+        iname "How about this one? Its color is nice and even."
+        g7 "Perfect! Thank you. I'm Gabriella."
+        iname "I'm [iname]. I never thought of using fallen leaves like that."
+        g7 "I'll show you when they're ready."
 
         $ love7 = 1
 
     elif 1 == love7:
         show Gabriella2 at fit_screen
 
-        play sound "audio/SE/音效/輕快的聲音2.ogg"
-        g7 "[iname]，書籤做好了，這張送你。"
-        iname "是我撿的那片！妳今天穿的是社團服裝？"
-        g7 "嗯，剛練習完茶會接待，就來這裡等你。"
-        iname "謝謝，我會好好珍惜的。"
-        g7 "你喜歡就好，我還擔心太簡單了。"
-        iname "親手做的，才特別啊。"
+        play sound "audio/SE/effects/cheerful2.ogg"
+        g7 "[iname], the bookmarks are finished. This one's for you."
+        iname "It's the leaf I found! Is that your club outfit today?"
+        g7 "Yes. I just finished practicing for our tea party, then came here to wait for you."
+        iname "Thank you. I'll treasure it."
+        g7 "I'm glad you like it. I was worried it was too simple."
+        iname "Making it yourself is what makes it special."
 
         $ love7 = 2
 
@@ -1166,58 +1166,58 @@ label school_09:
         if 1 == r_num:
             show Gabriella1 at fit_screen
 
-            iname "今天換成綠色的茶會服裝了？"
-            g7 "嗯，順便帶了自己烤的餅乾，要嚐一塊嗎？"
-            iname "好香！妳也坐下來一起吃吧。"
-            g7 "好，這次終於可以慢慢喝茶了。"
+            iname "Wearing the green tea party outfit today?"
+            g7 "Yes, and I brought cookies I baked. Want one?"
+            iname "They smell amazing! Sit down and have some with me."
+            g7 "Sure. I finally get to enjoy my tea at my own pace."
 
         elif 2 == r_num:
             show Gabriella2 at fit_screen
 
-            g7 "歡迎光臨，今天想喝點什麼？"
-            iname "一杯紅茶，再加一個聊天的朋友。"
-            g7 "後面那項，菜單上可沒有喔。"
-            iname "那等妳練習完，我再邀請妳。"
-            g7 "不用等了，我現在就有空。"
+            g7 "Welcome. What would you like to drink today?"
+            iname "A cup of black tea, and a friend to chat with."
+            g7 "That second one isn't on the menu."
+            iname "Then I'll ask you again when you're done practicing."
+            g7 "No need to wait. I'm free now."
 
         elif 3 == r_num:
             show Gabriella3 at fit_screen
 
-            g7 "今天不找落葉，陪我繞中庭走走吧。"
-            iname "好啊，難得看妳空著手。"
-            g7 "偶爾也想只看風景，不急著做什麼。"
-            iname "那我們慢慢走。"
+            g7 "No leaf hunting today. Take a walk around the courtyard with me."
+            iname "Sure. It's rare to see you empty-handed."
+            g7 "Sometimes I just want to enjoy the view without rushing to do anything."
+            iname "Then let's take our time."
 
     jump end_run_menu
 
 label school_10:
-    scene expression "images/游泳池_0.png" at fullscreen
+    scene expression "images/swimming_pool_0.png" at fullscreen
     stop sound
-    play music "audio/BGM/春.ogg" fadeout 1.0 fadein 1.0
-    play sound "audio/SE/自然/水滴落下1.ogg"
+    play music "audio/BGM/spring.ogg" fadeout 1.0 fadein 1.0
+    play sound "audio/SE/nature/water_drop1.ogg"
 
     if 0 == love4:
-        "泳池的水面映著陽光，一名女孩正在池邊休息。"
+        "Sunlight glints off the pool as a girl rests beside the water."
         show Olivia3 at fit_screen
 
-        o4 "來游泳的嗎？"
-        iname "只是來看看。妳剛練習完？"
-        o4 "嗯！我是 Olivia，常常來這裡。"
-        iname "我叫 [iname]。下次來，可以找妳嗎？"
-        o4 "當然。有人陪我聊天，休息也比較有趣。"
-        iname "那就說定了。"
+        o4 "Here for a swim?"
+        iname "Just looking around. Finished practicing?"
+        o4 "Yep! I'm Olivia. I come here a lot."
+        iname "I'm [iname]. Can I come see you next time?"
+        o4 "Of course. Breaks are more fun with someone to talk to."
+        iname "It's a deal."
 
         $ love4 = 1
 
     elif 1 == love4:
         show Olivia2 at fit_screen
 
-        o4 "[iname]，你真的來了！"
-        iname "說好要來找妳嘛。今天不游泳？"
-        o4 "今天休息，來池邊吹吹風。"
-        iname "那我陪妳坐一會兒？"
-        o4 "好啊。這個位置，我剛好幫你留著。"
-        "她往旁邊挪了挪，笑著拍了拍身旁的長椅。"
+        o4 "[iname], you really came!"
+        iname "I said I'd come see you. Not swimming today?"
+        o4 "It's my day off. I'm just enjoying the breeze by the pool."
+        iname "Want me to sit with you for a while?"
+        o4 "Sure. I saved this seat for you."
+        "She moves over and smiles, patting the bench beside her."
 
         $ love4 = 2
 
@@ -1227,58 +1227,58 @@ label school_10:
         if 1 == r_num:
             show Olivia1 at fit_screen
 
-            iname "今天是天使來泳池散步？"
-            o4 "是活動的服裝啦！剛拍完照，順路來找你。"
-            iname "很適合妳。要在這裡再拍一張嗎？"
-            play sound "audio/SE/其他/喀.ogg"
-            o4 "好啊，把水面的光也拍進去喔。"
+            iname "Is an angel taking a stroll by the pool today?"
+            o4 "It's a costume for an event! I just finished taking photos and stopped by to see you."
+            iname "It suits you. Want another photo here?"
+            play sound "audio/SE/misc/click.ogg"
+            o4 "Sure. Get the light on the water in the shot too."
 
         elif 2 == r_num:
             show Olivia2 at fit_screen
 
-            o4 "今天也來陪我吹風？"
-            iname "嗯，老位置還空著嗎？"
-            o4 "一直替你留著呢。"
-            iname "那我可要常來了。"
+            o4 "Here to enjoy the breeze with me again?"
+            iname "Yeah. Is my usual seat still free?"
+            o4 "I've been saving it for you."
+            iname "Then I'd better visit more often."
 
         elif 3 == r_num:
             show Olivia3 at fit_screen
 
-            o4 "來得正好，幫我計時好不好？"
-            iname "沒問題，準備挑戰自己的紀錄？"
-            o4 "嗯！有你加油，感覺能再快一點。"
-            iname "交給我吧。準備好了就開始！"
+            o4 "Perfect timing. Could you time me?"
+            iname "Of course. Trying to beat your record?"
+            o4 "Yeah! With you cheering me on, I feel like I can go even faster."
+            iname "Leave it to me. Start whenever you're ready!"
 
     jump end_run_menu
 
 label school_11:
-    scene expression "images/校門外冬_0.png" at fullscreen
+    scene expression "images/school_gate_winter_0.png" at fullscreen
     stop sound
-    play music "audio/BGM/冬.ogg" fadeout 1.0 fadein 1.0
-    play sound "audio/SE/人/步行.ogg"
+    play music "audio/BGM/winter.ogg" fadeout 1.0 fadein 1.0
+    play sound "audio/SE/human/footsteps.ogg"
 
     if 0 == love6:
-        "走出校門時，一張傳單被風吹到了我的腳邊。"
+        "As I leave the school gate, a flyer blows toward my feet."
         show Charlotte3 at fit_screen
 
-        c6 "啊，那是我的！"
-        iname "接好了。是社團活動的傳單？"
-        c6 "嗯，謝謝你！我是 Charlotte，正在幫忙宣傳。"
-        iname "我叫 [iname]。活動有什麼好玩的？"
-        c6 "有表演，還有茶點。來的話，我帶你逛！"
-        iname "聽起來不錯，我記下了。"
+        c6 "Ah, that's mine!"
+        iname "Here you go. Is it for a club event?"
+        c6 "Yes, thank you! I'm Charlotte. I'm helping spread the word."
+        iname "I'm [iname]. What can we do at the event?"
+        c6 "There'll be performances, tea, and snacks. Come along and I'll show you around!"
+        iname "Sounds good. I'll keep it in mind."
 
         $ love6 = 1
 
     elif 1 == love6:
         show Charlotte1 at fit_screen
 
-        iname "Charlotte，今天換上旗袍了？"
-        c6 "剛試完活動服裝。藍色這套怎麼樣？"
-        iname "很適合妳，看起來很有精神。"
-        c6 "那我就放心了，剛才還有點緊張呢。"
-        iname "下次需要幫忙，叫我一聲就好。"
-        c6 "說定了！有你在，我會安心一點。"
+        iname "Charlotte, wearing a qipao today?"
+        c6 "I just tried on my outfit for the event. What do you think of this blue one?"
+        iname "It really suits you. You look full of life."
+        c6 "That's a relief. I was a little nervous about it."
+        iname "Just let me know if you need help next time."
+        c6 "It's a promise! I'll feel better with you there."
 
         $ love6 = 2
 
@@ -1288,27 +1288,27 @@ label school_11:
         if 1 == r_num:
             show Charlotte1 at fit_screen
 
-            c6 "可以幫我拍張照嗎？想把校門也拍進去。"
-            iname "沒問題，站這邊光線比較好。"
-            c6 "記得把藍色髮帶也拍清楚喔。"
-            play sound "audio/SE/其他/喀.ogg"
-            iname "交給我，笑一個！"
+            c6 "Could you take a photo of me? I'd like the school gate in it too."
+            iname "Sure. The light's better over here."
+            c6 "Make sure you get my blue hair ribbon in the shot too."
+            play sound "audio/SE/misc/click.ogg"
+            iname "I've got it. Smile!"
 
         elif 2 == r_num:
             show Charlotte2 at fit_screen
 
-            iname "今天是紅色旗袍，真亮眼。"
-            c6 "這樣你一出校門，就能找到我了。"
-            iname "原來是在等我？"
-            c6 "嗯，想邀你一起去喝杯熱茶。"
+            iname "A red qipao today. It really stands out."
+            c6 "That way, you'll spot me as soon as you leave the gate."
+            iname "So you were waiting for me?"
+            c6 "Yeah. I wanted to ask you to get some hot tea with me."
 
         elif 3 == r_num:
             show Charlotte3 at fit_screen
 
-            c6 "[iname]，今天忙完了，一起走一段嗎？"
-            iname "好啊，今天不用發傳單了？"
-            c6 "不用，今天只想輕鬆聊聊天。"
-            iname "那就慢慢走，我聽妳說。"
+            c6 "[iname], I'm done for the day. Want to walk together for a bit?"
+            iname "Sure. No flyers to hand out today?"
+            c6 "Nope. Today I just want a nice, relaxed chat."
+            iname "Then let's take our time. I'm listening."
 
     jump end_run_menu
 
